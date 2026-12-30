@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弘法講課與數位人對嘴模型實測評估報告（2026-12-30 終版）</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #5b6472;
+      --border: #e2e6ec;
+      --accent: #2c5282;
+      --accent-soft: #ebf3fc;
+      --ok: #1e6b43;
+      --ok-bg: #e8f5ee;
+      --warn: #8a5a10;
+      --warn-bg: #fdf4e3;
+      --no: #8b2635;
+      --no-bg: #fcebec;
+      --neutral: #475569;
+      --neutral-bg: #eef1f5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      font-size: 15px;
+    }
+    header {
+      background: #1d2d44;
+      color: #ffffff;
+      padding: 34px 24px 28px;
+      border-bottom: 4px solid #3d5a80;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+    header p.subtitle { margin: 0; color: #d6e0ec; font-size: 14.5px; }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #c5d4e6;
+    }
+    .play-tip {
+      background: #eef6ff;
+      border-bottom: 1px solid #cbdcf2;
+      color: #1e3a5f;
+      font-size: 13.5px;
+      padding: 9px 24px;
+    }
+    nav.toc {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+    }
+    nav.toc .wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    nav.toc a {
+      text-decoration: none;
+      color: var(--accent);
+      font-size: 13.5px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    nav.toc a:hover { background: #d9e9fb; }
+    main { padding: 26px 24px 64px; }
+    section { margin-bottom: 36px; }
+    h2 {
+      font-size: 20px;
+      color: #162438;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin: 0 0 14px;
+    }
+    h3 { font-size: 16.5px; color: #1f334d; margin: 18px 0 8px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .summary-box {
+      background: #f9fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .summary-box .k { font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+    .summary-box .v { font-size: 16px; font-weight: 700; color: #162438; }
+    .summary-box .note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .b-ok { background: var(--ok-bg); color: var(--ok); }
+    .b-warn { background: var(--warn-bg); color: var(--warn); }
+    .b-no { background: var(--no-bg); color: var(--no); }
+    .b-neu { background: var(--neutral-bg); color: var(--neutral); }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 1020px; }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f1f4f8; color: #1e293b; font-weight: 700; position: sticky; top: 0; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafcff; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .model-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .model-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .model-title { font-size: 18px; font-weight: 700; color: #162438; margin: 0; }
+    .model-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .card-body {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .card-body { grid-template-columns: 1fr; } }
+    .kv-list { margin: 0; padding: 0; list-style: none; }
+    .kv-list li { padding: 6px 0; border-bottom: 1px dashed #eaedf2; font-size: 14px; }
+    .kv-list li:last-child { border-bottom: none; }
+    .kv-label { display: inline-block; min-width: 118px; font-weight: 700; color: #334155; }
+    .media-box {
+      background: #0f172a;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+    .media-box video { display: block; width: 100%; height: auto; background: #000; }
+    .media-caption {
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12.5px;
+      padding: 7px 10px;
+      border-top: 1px solid var(--border);
+    }
+    .media-stack { display: flex; flex-direction: column; gap: 12px; }
+    .img-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .img-card img { display: block; width: 100%; height: auto; }
+    .img-card .cap {
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #f8fafc;
+      border-top: 1px solid var(--border);
+    }
+    .callout {
+      background: #f4f7fb;
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .callout-ok {
+      background: #eef8f2;
+      border-left: 4px solid var(--ok);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    
+    .q-hd {
+      display: inline-block;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .q-std {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 4px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .quality-notice {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-left: 5px solid #d97706;
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 14px;
+      color: #451a03;
+    }
+    .quality-notice strong { color: #78350f; }
+
+    
+    .tldr-box {
+      background: #ffffff;
+      border: 2px solid #2c5282;
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(29, 45, 68, 0.08);
+    }
+    .tldr-box h2 {
+      border-left: none;
+      padding-left: 0;
+      margin: 0 0 12px;
+      font-size: 20px;
+      color: #162438;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tldr-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .tldr-list li {
+      margin-bottom: 10px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .tldr-list li:last-child { margin-bottom: 0; }
+    .tldr-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .tldr-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      background: #2c5282;
+      color: #ffffff;
+    }
+    .tldr-btn:hover { background: #1e3a5f; }
+    .tldr-btn.sec {
+      background: #ebf3fc;
+      color: #2c5282;
+      border: 1px solid #bfdbfe;
+    }
+    .tldr-btn.sec:hover { background: #d9e9fb; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>弘法講課與數位人對嘴模型實測評估報告</h1>
+      <p class="subtitle">同條件真人原片實測｜統一換算 20 分鐘單集成本與耗時｜全模型製片廠定位與入庫建議（含 MiniMax-H3 六版完整平反實測）</p>
+      <div class="meta-bar">
+        <span>報告日期：2026-12-30（終版）</span>
+        <span>測試對象：正國老師《法華經講義（一）》第 78 集（1080p / 25fps）</span>
+        <span>實測規模：14 套模型與版本（19 支實測影片、21 處播放器直接內嵌於本報告）</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="play-tip" id="play-tip-banner">
+    <div class="wrap">
+      <strong>線上高清互動版：</strong>支援手機（LINE 內建瀏覽器 / Safari / Chrome）與電腦直接點開串流播放全部 19 支實測影片，免下載、免解壓；點擊影片右下角可切換全螢幕比對細節。
+    </div>
+  </div>
+
+  <nav class="toc">
+    <div class="wrap">
+      <a href="#sec-tldr" style="background:#2c5282;color:#fff;">★ 30 秒結論</a>
+      <a href="#sec-exec">一、硬體與詳述</a>
+      <a href="#sec-concept">二、兩條技術路線白話對比</a>
+      <a href="#sec-fix">三、SyncTalk_2D 普修前後實證</a>
+      <a href="#sec-table">四、全模型總表（20 分鐘基準）</a>
+      <a href="#sec-cards">五、各模型詳細檔案與內嵌影片</a>
+      <a href="#sec-warehouse">六、製片廠模型倉庫分級</a>
+      <a href="#sec-billing">七、算力結算與關機紀錄</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- 30 秒人話結論（免讀長文先看這段） -->
+    <div class="tldr-box" id="sec-tldr">
+      <h2>30 秒看完結論（白話重點，後面都是詳細數據與實測影片）</h2>
+      <ul class="tldr-list">
+        <li><strong>弘法 20 分鐘主推什麼？先講對嘴效果本身：</strong>唯一主推 <strong>SyncTalk_2D（1080p 普修滿血版）</strong>。選它<strong>不只是因為快或省錢，而是單論「弘法對嘴自然度與像不像老師本人」這件事本身，SyncTalk_2D 就直接勝過 MiniMax-H3（包含三師爸正統版）</strong>——它用老師本人 3 分鐘原片專門訓練專屬嘴模，嘴型、牙齒與神韻就是老師本人，且<strong>只換嘴巴、完全不動原片</strong>，眼鏡、眼神、黑海青衣領與桌上《法華經講義》中文字 100% 維持原本 1080p 清晰度，零變形、零抽卡。相較我們先前花了不少回合反覆調校的 FeatherTalk，SyncTalk_2D 普修版一次標準訓練就直接過關，品質與量產效率都更勝一籌。</li>
+        <li><strong>MiniMax-H3（含三師爸正統版）為什麼不適合弘法？品質、耗時與成本一次說清楚：</strong>我們連同三師爸公開的正統參數共實測了 6 個版本，用在 20 分鐘弘法講課上有三個明顯落差：① <strong>對嘴與畫面還原度不如專屬嘴模</strong>：它是整張臉與背景一起重畫，沒學過老師本人的嘴部習慣，且實測開最高規格桌上《法華經講義》五個中文字依然全變亂碼（三師爸原倉手冊也明寫畫面中文必須靠後製）；② <strong>單段限 10 秒、長片太耗時</strong>：超過 10 秒容易亂切鏡頭，實測 Colab L4 跑 10.1 秒純推論就要 45.6 分鐘，一集 20 分鐘得拆約 120 段拼接，L4 要跑約 <strong>90 小時</strong>（換 RTX 5090 也得跑約 <strong>20～30 小時</strong>）；③ <strong>成本落差極大</strong>：用雲端 API（fal.ai 768P）一集 20 分鐘約 <strong>NT$3,744</strong>（1080P 更貴）；用 Colab Pro 會員扣點跑 L4（官方加購價 100 點＝US$9.99 ≈ NT$325），實測每 10 秒純推論扣約 2.08 點，一集 20 分鐘要扣約 <strong>246 點</strong>（直接吃掉約 2.5 個月會員額度，按加購價折算約 <strong>NT$800／集</strong>）；想放本機跑順則須配 <strong>RTX 5090 32GB ＋ 64GB 記憶體</strong>（整機十餘萬元），仍解決不了中文字亂碼與長片耗時。</li>
+        <li><strong>主推方案成本與分工結論：</strong><strong>SyncTalk_2D</strong> 訓練與產片皆可全留在自家電腦——現有 RTX 3060 可掛夜機訓練；升級一張 <strong>RTX 5060 Ti 16GB</strong>（顯卡約一萬多台幣），每位老師一次性訓練約 4～5 小時（偶爾租雲端建檔也僅約 NT$20），之後<strong>每產一集 20 分鐘只要約 20～25 分鐘、邊際成本 NT$0</strong>。至於 <strong>MiniMax-H3</strong>（含自動加戲版與 <code>H3 Director</code> 時間軸外掛），它的強項在 <strong>10 秒一鏡的短劇、電影感預告與廣告短片</strong>，收進製片廠短片庫很加分，但 20 分鐘弘法講課交給 SyncTalk_2D 才是正解。</li>
+      </ul>
+      <div class="tldr-actions">
+        <a class="tldr-btn" href="#card-synctalk2d">直接看主推：SyncTalk_2D 1080p 成片</a>
+        <a class="tldr-btn sec" href="#card-minimaxh3">直接看 MiniMax-H3 六版實測與書名亂碼圖</a>
+        <a class="tldr-btn sec" href="#sec-table">直接看 20 分鐘成本總表</a>
+      </div>
+    </div>
+    </div>
+    </div>
+
+        <div class="quality-notice">
+      <strong>關於報告內嵌影片的畫質分級說明（避免放大檢視產生誤會）：</strong><br />
+      為兼顧檔案便於傳送與細節可判讀性，本報告內嵌影片採「<strong>前段班高清、次要／淘汰組標準預覽</strong>」雙級封裝：<br />
+      ① <span class="q-hd">HD 高清</span> <strong>核心候選與關鍵對照（10 支）</strong>：包含 YT 真人基準、<strong>SyncTalk_2D 1080p 普修版（原解析 1920×1080 與 1920×540 並排）</strong>、<strong>FeatherTalk</strong>、<strong>HeyGen</strong>、<strong>MiniMax-H3 三師爸正統 Ref2VA（原解析 1344×768 與 1920×540 並排）</strong>、自動加戲版與 InfiniteTalk 14B，均以高碼率高清封裝，<strong>點開全螢幕即可清楚比對嘴唇、牙齒、眼鏡、黑衣領與桌上《法華經講義》文字差異</strong>。<br />
+      ② <span class="q-std">預覽壓縮</span> <strong>次要／已淘汰版本（9 支）</strong>：為避免單檔過大，已適度壓縮至 1280px 預覽規格，<strong>若放大略顯柔和屬檔案壓縮所致，並非模型原始母檔全貌</strong>；全部無壓縮高碼率母檔均留存於本機歸檔庫供隨時調閱。
+    </div>
+
+    <!-- 一、核心結論 -->
+    <section id="sec-exec">
+      <h2>一、核心結論與本機量產配置</h2>
+      <div class="panel">
+        <p>本次評估使用正國老師同一段連續講課原片，實地完成 14 套開源與商業對嘴／數位人模型測試（包含 MiniMax-H3 從未馴服自動加戲、雲端版、鎖遮罩版，一直到依三師爸開源原倉正統規範重跑的 <code>Ref2VA + FP16 VAE</code> 平反版），並將既有的 <strong>FeatherTalk</strong> 與 <strong>HeyGen</strong> 納入同一標準評比。所有時間與費用統一換算為<strong>單集 20 分鐘（1,200 秒）</strong>。</p>
+        <div class="summary-grid">
+          <div class="summary-box" style="border-top:4px solid var(--ok);">
+            <div class="k">20 分鐘弘法講課｜最終主推路線</div>
+            <div class="v">SyncTalk_2D（1080p 普修滿血版）</div>
+            <div class="note">以「先替老師訓練專屬嘴模，再只換嘴巴貼回原 1080p 影片」打造，單論對嘴自然度與人像還原已勝過重畫類大模型，眼鏡、眼神與桌上《法華經講義》中文字 100% 原像素零變形。相較先前花費多回合調校的 FeatherTalk，SyncTalk_2D 普修版一次標準訓練即可達標，明確作為弘法長片第一主力。</div>
+          </div>
+          <div class="summary-box" style="border-top:4px solid var(--accent);">
+            <div class="k">本機一條龍訓練與產片硬體評估</div>
+            <div class="v">RTX 3060 8GB 可跑｜RTX 5060 Ti 16GB 最順</div>
+            <div class="note"><strong>RTX 3060 8GB</strong>：推論僅吃 0.56 GB（20 分鐘約 25–35 分）；訓練把 <code>batchsize</code> 調為 4 約吃 5.5–6.5 GB，掛夜機 8–10 小時可在本機完成。<br /><strong>RTX 5060 Ti 16GB</strong>：<code>batchsize=12</code> 吃約 14 GB，本機訓練約 4–5 小時、20 分鐘推論約 20–25 分，全程零雲端費用、資料完全不外流。</div>
+          </div>
+          <div class="summary-box" style="border-top:4px solid var(--warn);">
+            <div class="k">MiniMax-H3 平反實測與最終定位</div>
+            <div class="v">短劇／預告強將，但不適 20 分鐘弘法長片</div>
+            <div class="note">改照三師爸原倉正統參數（<code>Ref2VA + FP16 VAE + 14 步 + 10 秒</code>）後，先前的「呆若木雞」與「鬥雞眼」確實治好，人物動作自然；但 1:1 放大仍確認《法華經講義》五個中文字會被 3D VAE 畫成亂碼，且 10 秒推論就耗時 45.6 分鐘（換算 20 分鐘需拼接 120 段、L4 約 90 小時）。明確歸類為製片廠「短劇／電影預告」引擎。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二、白話原理 -->
+    <section id="sec-concept">
+      <h2>二、三分鐘看懂：為什麼模型會分成兩大派？</h2>
+      <div class="panel">
+        <p>這十幾套工具名稱看起來很專業，其實背後只有兩種做法，差別在於「只換嘴巴」還是「整張重畫」：</p>
+        <ul>
+          <li><strong>第一派：局部貼嘴（代表：SyncTalk_2D、FeatherTalk、MuseTalk）</strong><br />
+            只針對「鼻下到下巴的嘴巴區域」生成動態，再平滑貼回原本的 1080p 棚拍影片。優點是<strong>眼睛、眼鏡、書名中文字、衣服與背景 100% 維持原本清晰度</strong>，推論極快、自家顯卡就能免費跑完 20 分鐘。其中 <strong>SyncTalk_2D</strong> 與 <strong>FeatherTalk</strong> 會先拿該位老師 3～5 分鐘實拍原片做一次性專屬訓練，所以長出來的嘴唇與牙齒就是老師本人；未經個人訓練的通用模型（如 MuseTalk、LatentSync）則容易出現「嘴像別人」或「白唇閃爍」。</li>
+          <li><strong>第二派：整幀重畫（代表：MiniMax-H3、InfiniteTalk、HunyuanVideo-Avatar、Wan2.2-S2V）</strong><br />
+            把整張照片送進大型影片擴散模型，由 AI 一幀一幀把臉、眼神、動作、衣服與背景全部重新畫過。優點是能生出<strong>自然轉頭、情緒張力、手勢與電影運鏡</strong>，非常適合 10～30 秒的短劇、品牌廣告與活動預告；缺點是<strong>畫面中的細小中文字一定會變亂碼</strong>、神態每次生成略有抽卡差異，且 20 分鐘長片動輒需要 20～90 小時運算與上百段拼接。</li>
+        </ul>
+        <div class="callout">
+          <strong>名詞白話說明（什麼是「普修」？）：</strong><br />
+          初版 SyncTalk_2D（25 輪）之所以出現「黑衣領發虛抖動、下半臉略糊」，是因為當時用了 720p 網路片訓練再貼到 1080p 棚拍片（光線不同），且原程式直接用一個正方形硬框貼上。所謂「<strong>普修</strong>」，不是只修這支影片，而是直接改寫共用推論程式：統一使用同場地 1080p 25fps 原片訓滿 120 輪，並讓程式自動沿著人臉下頷輪廓做多邊形羽化貼回與 5 幀防抖。日後套用到幾十位不同老師身上，都會自動享有同樣穩定度。
+        </div>
+      </div>
+    </section>
+
+    <!-- 三、SyncTalk_2D 普修實證 -->
+    <section id="sec-fix">
+      <h2>三、重點實證：SyncTalk_2D 普修前後對照（黑衣領與嘴部清晰度改善）</h2>
+      <div class="panel">
+        <p>針對初版被指出的黑衣領發虛抖動與下半臉柔和問題，改以高老師同棚拍 3 分鐘 1080p 25fps 原片訓滿 120 輪並套用普修羽化貼回後，實測效果如下：</p>
+        <div class="card-body">
+          <div class="media-stack">
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/03d_synctalk2d_before_vs_after.jpg" src="videos/03d_synctalk2d_before_vs_after.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1920×540 高清並排</span>動態對照：左為初版（25 輪 720p 正方形硬框，黑衣領明顯發虛抖動）；右為普修滿血版（120 輪 1080p 下頷羽化，衣領與背景完全穩定）。</div>
+            </div>
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/03b_synctalk2d_1080p_120ep_universal.jpg" src="videos/03b_synctalk2d_1080p_120ep_universal.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1920×540 高清並排</span>實戰驗收：左為 YT 真人原片基準，右為 SyncTalk_2D 1080p 120 輪普修版（由模型未見過的 419s–449s 音檔驅動）。</div>
+            </div>
+          </div>
+          <div>
+            <div class="img-card" style="margin-bottom:12px;">
+              <img src="images/qc_synctalk2d_before_after_t10.png" alt="第10秒放大對照" />
+              <div class="cap">第 10 秒 1:1 放大（左：原片｜中：初版衣領切線與背景灰框｜右：普修版衣領與嘴唇牙齒完整還原）</div>
+            </div>
+            <div class="img-card" style="margin-bottom:12px;">
+              <img src="images/qc_synctalk2d_before_after_t15.png" alt="第15秒放大對照" />
+              <div class="cap">第 15 秒 1:1 放大（右圖開口露齒與法令紋自然度已貼近原片，黑衣領零抖動）</div>
+            </div>
+            <div class="img-card">
+              <img src="images/qc_synctalk2d_jaw_mask.png" alt="自動下頷遮罩" style="max-height:220px; object-fit:contain; background:#111;" />
+              <div class="cap">普修機制：綠色區域為程式依臉部輪廓自動產生的羽化貼回區，完全避開眼鏡、脖子、黑色衣領與背景，對任何老師皆自動適用。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四、總比較表 -->
+    <section id="sec-table">
+      <h2>四、全模型實測總表（統一以 20 分鐘單集換算）</h2>
+      <p style="color:var(--muted); margin-top:-6px; font-size:13.5px;">匯率基準：1 人民幣 ≈ NT$4.45、1 美元 ≈ NT$32.5、Colab Pro 1 單元 ≈ NT$3.3；20 分鐘單集 = 1,200 秒。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模型名稱</th>
+              <th>技術路線</th>
+              <th>實測環境與硬體要求</th>
+              <th>實測耗時（訓練 / 實測推論）</th>
+              <th>20 分鐘單集估算<br />（耗時 / 成本）</th>
+              <th>弘法 20 分鐘<br />建議採納否</th>
+              <th>最適合用途定位</th>
+              <th>製片廠<br />模型倉庫</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. SyncTalk_2D（1080p 普修滿血版）</strong></td>
+              <td>單人訓練＋下頷羽化貼嘴</td>
+              <td>訓練：AutoDL 4080（或本機 5060 Ti 16G / 3060 8G 降批次）<br />推論：<strong>僅 0.56 GB 顯存</strong>，3060 / 5060 Ti 皆輕鬆跑</td>
+              <td>一次性訓練 120 輪：4080 <strong>3 時 19 分</strong>（NT$20）／5060 Ti 約 4–5 時<br />30 秒推論：<strong>35 秒</strong></td>
+              <td>本機 3060 / 5060 Ti：<br /><strong>約 20～35 分 / NT$0</strong><br />（個人權重僅 47 MB）</td>
+              <td><span class="badge b-ok">主推採納（第一主力）</span></td>
+              <td>20 分鐘弘法講課、數十位師資數位分身量產、線上教學長片</td>
+              <td><span class="badge b-ok">正式入庫</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. FeatherTalk（既有本機方案・前期對照）</strong></td>
+              <td>單人訓練＋局部貼嘴</td>
+              <td>本機 RTX 5060 顯卡＋一鍵網頁介面；資料全留內部</td>
+              <td>需多回合訓練調校（流程較繁瑣）<br />10 分鐘示範片已穩定產出</td>
+              <td>本機 5060：<br /><strong>約 20～40 分 / NT$0</strong></td>
+              <td><span class="badge b-warn">保留既有系統（二線參考）</span></td>
+              <td>既有已訓妥嘴模之延續使用；前期實測需多回合調校且成品與 SyncTalk_2D 普修版仍有落差，新進師資統一以 SyncTalk_2D 為主</td>
+              <td><span class="badge b-ok">正式入庫</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. MiniMax-H3 Ref2VA（三師爸正統規範・版本 6）</strong></td>
+              <td>33B 整幀擴散（Ref2VA + FP16 VAE，14 步）</td>
+              <td>Colab L4 24GB 或本機 RTX 5090 32GB + 64GB RAM（權重 42 GB）</td>
+              <td>免訓練（Colab 下載 2 分）<br /><strong>10.1 秒</strong>實測推論：L4 <strong>45.6 分</strong></td>
+              <td>Colab L4：<strong>約 90 小時 / 約 246 點</strong><br />（加購點數折算約 NT$800）<br />5090：約 20–30 小時（須拼 ~120 段）</td>
+              <td><span class="badge b-no">不建議（太慢＋中文字亂碼）</span></td>
+              <td><strong>10 秒一鏡的電影感短片、AI 短劇、角色演繹與商業預告</strong>（正統參數下眼神自然不僵硬，搭配 <code>H3 Director</code> 時間軸外掛更適合多鏡頭短劇）</td>
+              <td><span class="badge b-warn">條件入庫（短劇／預告組）</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. MiniMax-H3 其餘 5 版（含雲端 Max／自動加戲／ControlNet）</strong></td>
+              <td>33B 整幀擴散（多版本實測）</td>
+              <td>fal.ai 雲端或 L4 / 4080 / A100（24–80GB）</td>
+              <td>30 秒推論：fal 約 5 分 / A100 16.1 分 / 4080 27 分 / L4 23–47 分</td>
+              <td>fal 768P：<strong>約 NT$3,744</strong><br />A100：10.7 時 / NT$460</td>
+              <td><span class="badge b-no">不建議</span></td>
+              <td>其中「本機自動加戲版」運鏡與戲劇節奏頗佳，適合短劇靈感與分鏡演示；鎖遮罩版易呆板或眼焦偏軟，改採版本 6 正統規範</td>
+              <td><span class="badge b-warn">統一以版本 6 入短劇庫</span></td>
+            </tr>
+            <tr>
+              <td><strong>5. HeyGen（國外商業雲端）</strong></td>
+              <td>商業 SaaS 雲端數位人</td>
+              <td>免本地顯卡；原始影音須上傳國外伺服器</td>
+              <td>免訓練<br />15 秒約 2～3 分出片</td>
+              <td>約 25～40 分 /<br /><strong>約 NT$1,100（US$34）</strong></td>
+              <td><span class="badge b-warn">不建議長片（僅備選）</span></td>
+              <td>急件外語翻譯對嘴、臨時 1～3 分鐘對外致詞短片、品質標竿對照</td>
+              <td><span class="badge b-warn">雲端備選</span></td>
+            </tr>
+            <tr>
+              <td><strong>6. InfiniteTalk 14B FP8 V2V（去綠幕版）</strong></td>
+              <td>14B 整幀串流擴散（4-step）</td>
+              <td>AutoDL RTX 4080 32GB（峰值 31.0 GB、權重 31 GB）</td>
+              <td>免訓練<br />30 秒推論：<strong>87.4 分鐘</strong></td>
+              <td>AutoDL 4080：<br /><strong>約 58 小時 / NT$410</strong></td>
+              <td><span class="badge b-no">不建議（過慢＋神態用力）</span></td>
+              <td>15～30 秒社群短影音、情緒張力較強的品牌人物宣講（機位與光影在大模型中最穩）</td>
+              <td><span class="badge b-warn">條件入庫（限短影音）</span></td>
+            </tr>
+            <tr>
+              <td><strong>7. HunyuanVideo-Avatar 13B FP8</strong></td>
+              <td>13B 整幀擴散（20-step）</td>
+              <td>AutoDL RTX 4080 32GB（僅能跑 448p；704p 需 80GB）</td>
+              <td>免訓練<br />16.2 秒推論：<strong>69.9 分鐘</strong></td>
+              <td>AutoDL 4080：<br /><strong>約 86 小時 / NT$610</strong></td>
+              <td><span class="badge b-no">不建議（模糊且過慢）</span></td>
+              <td>10～15 秒需要自然手勢與生動表情的故事說書人、虛擬主持開場白（待日後有高顯存卡再啟用）</td>
+              <td><span class="badge b-warn">觀察保留（待高顯存）</span></td>
+            </tr>
+            <tr>
+              <td><strong>8. MuseTalk 1.5（通用 2D）</strong></td>
+              <td>免訓練通用 2D 貼嘴</td>
+              <td>本機 RTX 3060 8GB 可跑（峰值約 6 GB）</td>
+              <td>免訓練<br />30 秒推論：<strong>約 45 秒</strong></td>
+              <td>本機：<br /><strong>約 30 分 / NT$0</strong></td>
+              <td><span class="badge b-no">不建議正式片（嘴型不像本人）</span></td>
+              <td>未建檔人物的腳本配音快速草稿預覽、臨時內部原型測試</td>
+              <td><span class="badge b-warn">條件入庫（草稿工具）</span></td>
+            </tr>
+            <tr>
+              <td><strong>9. Wan2.2-S2V-14B FP8</strong></td>
+              <td>14B 整幀擴散 S2V</td>
+              <td>AutoDL RTX 4080 32GB（峰值 22.8 GB）</td>
+              <td>免訓練<br />30 秒推論：<strong>55 分鐘</strong></td>
+              <td>AutoDL 4080：<br /><strong>約 36 小時 / NT$255</strong></td>
+              <td><span class="badge b-no">淘汰</span></td>
+              <td>光影持續無意義閃爍、全臉重畫且嘴型表情皆不像本人，無推薦場景</td>
+              <td><span class="badge b-no">不入庫</span></td>
+            </tr>
+            <tr>
+              <td><strong>10. LatentSync 1.6（g=1.5 / 2.2）</strong></td>
+              <td>通用 2D 擴散貼嘴</td>
+              <td>本機 10GB 顯卡或 Colab L4</td>
+              <td>免訓練<br />30 秒推論：<strong>約 3 分鐘</strong></td>
+              <td>本機：<br /><strong>約 2 小時 / NT$0</strong></td>
+              <td><span class="badge b-no">淘汰</span></td>
+              <td>低導引張嘴不夠、拉高導引出現嚴重閃光白唇，不符正式播出標準</td>
+              <td><span class="badge b-no">不入庫</span></td>
+            </tr>
+            <tr>
+              <td><strong>11. JoyVASA + LivePortrait</strong></td>
+              <td>3D 關鍵點變形</td>
+              <td>本機 8GB 顯卡或 Colab L4</td>
+              <td>免訓練<br />30 秒推論：<strong>約 2 分鐘</strong></td>
+              <td>本機：<br /><strong>約 1.3 小時 / NT$0</strong></td>
+              <td><span class="badge b-no">淘汰</span></td>
+              <td>人臉五官嚴重模糊，僅適低畫質趣味頭像，不適實拍人物</td>
+              <td><span class="badge b-no">不入庫</span></td>
+            </tr>
+            <tr>
+              <td><strong>12. InsTaG（3DGS）＆ 原版 3D SyncTalk</strong></td>
+              <td>3D 高斯／NeRF 個人重建</td>
+              <td>舊版 CUDA 11.3 + PyTorch 1.12 ＋ 巴塞爾大學 BFM 2009 實名授權</td>
+              <td>未實跑（卡在 BFM 2009 學術實名申請）</td>
+              <td>待授權後再行評估</td>
+              <td><span class="badge b-neu">暫緩（已被 SyncTalk_2D 取代）</span></td>
+              <td>僅在未來需要「大角度轉頭 3D 數位人」時再申請授權補測；正面講課由免授權新版 SyncTalk_2D 勝任</td>
+              <td><span class="badge b-neu">待觀察</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 五、各模型詳細檔案卡與內嵌影片 -->
+    <section id="sec-cards">
+      <h2>五、各模型詳細評估檔案與內嵌實測影片</h2>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterCards('all', this)">全部模型（11 張檔案卡）</button>
+        <button class="filter-btn" onclick="filterCards('main', this)">弘法 20 分鐘主力（2）</button>
+        <button class="filter-btn" onclick="filterCards('short', this)">短劇／短影音／輔助（5）</button>
+        <button class="filter-btn" onclick="filterCards('drop', this)">淘汰／待授權（4）</button>
+      </div>
+
+      <!-- 基準原片 -->
+      <div class="model-card" data-cat="main short drop">
+        <div class="model-header">
+          <div>
+            <div class="model-title">基準對照：正國老師 YouTube 真人原片（419s–449s）</div>
+            <div class="model-sub">所有測試皆使用完全相同的 30 秒講課音檔與段落，作為人眼比對嘴型與神態的共同基準</div>
+          </div>
+          <div class="badges"><span class="badge b-neu">黃金基準</span></div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">原始規格</span>1920×1080 / 25fps / 30 秒連續鏡頭（無投影片切換）</li>
+            <li><span class="kv-label">檢驗重點</span>① 嘴型開合與語速同步度；② 眼睛焦點、眼鏡與桌上《法華經講義》中文字清晰度；③ 黑海青衣領與燈光穩定度；④ 神態是否平和如本人。</li>
+          </ul>
+          <div class="media-box">
+            <video controls preload="metadata" playsinline webkit-playsinline poster="posters/00_yt_ground_truth.jpg" src="videos/00_yt_ground_truth.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1080p 原解析</span>YouTube 真人原片基準（正國老師《法華經講義（一）》第 78 集 419s–449s）。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. SyncTalk_2D -->
+      <div class="model-card" id="card-synctalk2d" data-cat="main">
+        <div class="model-header">
+          <div>
+            <div class="model-title">1. SyncTalk_2D（1080p 25fps 普修滿血版・120 輪）</div>
+            <div class="model-sub">單人專屬訓練 ＋ 自動下頷多邊形羽化貼嘴（目前弘法講課最終主推方案）</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-ok">弘法 20 分鐘：主推採納</span>
+            <span class="badge b-ok">模型倉庫：正式入庫</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">實測耗時</span>一次性訓練（3 分鐘 1080p 原片、120 輪）：RTX 4080 實測 <strong>3 小時 19 分</strong>；30 秒推論僅 <strong>35 秒</strong>。</li>
+            <li><span class="kv-label">本機硬體評估</span><strong>推論僅需 0.56 GB 顯存</strong>，現有 RTX 3060 8GB 即可流暢量產。若連「訓練」也全留在自家電腦不租雲端：① 現有 <strong>RTX 3060 8GB</strong> 將 <code>batchsize</code> 調為 4（吃約 5.5–6.5 GB），約 8–10 小時掛夜機可訓完一位老師；② 若升級 <strong>RTX 5060 Ti 16GB</strong>（<code>batchsize=12</code>，吃約 14 GB），一位老師訓練約 4–5 小時、20 分鐘成片約 20–25 分鐘，最符合數十位師資全本機一條龍需求。</li>
+            <li><span class="kv-label">20 分鐘估算</span>本機推論約 <strong>20～35 分鐘、成本 NT$0</strong>（若偶爾用雲端 4080 建檔，每位老師一次性也僅約 NT$20；專屬權重檔僅 47 MB，50 位老師僅佔 2.3 GB）。</li>
+            <li><span class="kv-label">品質樣貌</span>普修後徹底消除黑衣領發虛抖動與背景灰框；眼睛、眼鏡、桌上《法華經講義》中文字 100% 原像素保留；牙齒與唇形由老師本人原片學出，神態平和一致、無抽卡風險。</li>
+            <li><span class="kv-label">適合方向</span>20 分鐘弘法講課量產、數十位師資數位分身權重庫、各類固定機位教學長片。</li>
+          </ul>
+          <div class="media-stack">
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/03c_synctalk2d_1080p_120ep_solo.jpg" src="videos/03c_synctalk2d_1080p_120ep_solo.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1080p 原解析</span>SyncTalk_2D 1080p 120 輪普修版單獨成片（請觀察黑色衣領穩定度、眼鏡眼神、桌上書名清晰度與嘴唇自然度）。</div>
+            </div>
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/03b_synctalk2d_1080p_120ep_universal.jpg" src="videos/03b_synctalk2d_1080p_120ep_universal.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1920×540 高清並排</span>左右對照：左為 YT 真人原片，右為 SyncTalk_2D 1080p 120 輪普修版。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. FeatherTalk -->
+      <div class="model-card" data-cat="main">
+        <div class="model-header">
+          <div>
+            <div class="model-title">2. FeatherTalk（既有本機專屬嘴模方案・前期經驗參考）</div>
+            <div class="model-sub">單人專屬訓練 ＋ 本機 RTX 5060 一鍵網頁量產管線</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-warn">弘法 20 分鐘：保留既有／新案改推 SyncTalk_2D</span>
+            <span class="badge b-ok">模型倉庫：正式入庫</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">實測耗時</span>已完成高老師約 10 分鐘正式示範成片；本機推論穩定，但前期需多回合人工調校訓練，建檔流程比 SyncTalk_2D 費時。</li>
+            <li><span class="kv-label">環境與硬體</span>本機 RTX 5060 顯卡搭配既有網頁介面，所有影片留在內部電腦。</li>
+            <li><span class="kv-label">20 分鐘估算</span>本機推論約 <strong>20～40 分鐘、成本 NT$0</strong>（僅電費）。</li>
+            <li><span class="kv-label">品質樣貌</span>整體穩定度名列前茅，臉部眼神與背景不變形、牙色自然（優於 HeyGen 偶發偏白牙齒）；10 分鐘長片自動品管獲 84.0 分（人臉偵測 100%、口型開合比 94.5%，唯偶發 -9 格時間微延遲需複檢或微調對齊）。</li>
+            <li><span class="kv-label">適合方向</span>先前已完成多回合調校的既有嘴模仍可留用，但整體效果與建檔效率與一次到位的 SyncTalk_2D 普修版相比仍有落差，今後數十位新師資統一導入 SyncTalk_2D。</li>
+          </ul>
+          <div class="media-stack">
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/02_feathertalk_10m_sample30s.jpg" src="videos/02_feathertalk_10m_sample30s.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1920×540 高清並排</span>FeatherTalk 10 分鐘主示範前 30 秒對照（左：FeatherTalk C+ 成片｜右：原片參考）。</div>
+            </div>
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/01_feathertalk_vs_heygen.jpg" src="videos/01_feathertalk_vs_heygen.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1920×540 原解析</span>同條件 15 秒對照：左 FeatherTalk 本機專屬嘴模 vs 右 HeyGen 國外付費雲端。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. MiniMax-H3 全家族（完整 6 版＋H3 Director 外掛說明） -->
+      <div class="model-card" id="card-minimaxh3" data-cat="short">
+        <div class="model-header">
+          <div>
+            <div class="model-title">3. MiniMax-H3 全家族（完整 6 版實測：含三師爸正統 Ref2VA 平反版＋H3 Director 外掛說明）</div>
+            <div class="model-sub">33B 電影級音視同步擴散模型（完整記錄全部 6 次實測，還原其真實能力與物理邊界）</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-no">弘法 20 分鐘：不建議</span>
+            <span class="badge b-warn">模型倉庫：條件入庫（短劇／預告／AI 微電影）</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">6 版實測耗時</span>
+              ① <strong>fal.ai 雲端 Max 768P（30s）</strong>：約 5 分；<br />
+              ② <strong>本機 INT8 自動加戲版（30s）</strong>：L4 約 25 分；<br />
+              ③ <strong>FL2VA 8-step 首尾雙鎖版（30s）</strong>：AutoDL 4080 <strong>27 分</strong>；<br />
+              ④ <strong>ControlNet 4-step 頭身遮罩（30s）</strong>：L4 <strong>23 分</strong>；<br />
+              ⑤ <strong>ControlNet 8-step 靜圖嘴遮罩（30s）</strong>：A100 <strong>16.1 分</strong> / L4 <strong>47 分</strong>；<br />
+              ⑥ <strong>三師爸正統 <code>Ref2VA</code> + FP16 Video VAE + 1344×768 + 14 步無損 CRF 12（10.1 秒平反版）</strong>：Colab L4 實測純推論 <strong>45.6 分鐘</strong>（總計 48.5 分）。
+            </li>
+            <li><span class="kv-label">平反實測發現（版本 6）</span>先前版本 5 出現「呆若木雞、僅嘴動」，查證三師爸開源原倉避坑規則後，確實是我們把相同圖片同時鎖在首尾幀又疊加靜圖遮罩所致。<strong>改依正統規範（單首幀 <code>Ref2VA</code>、不設相同尾幀、FP16 Video VAE、14 步、單鏡嚴限 ≤12 秒、無損 PNG 轉 CRF 12）重跑版本 6 後</strong>：① <strong>呆若木雞與鬥雞眼雙雙治好</strong>，人物頭肩微動、眨眼與神態恢復自然；② 10 秒內機位與光線完全穩定、零切鏡、畫質明顯銳利。</li>
+            <li><span class="kv-label">為何仍不選作弘法主力</span>即使開到版本 6 正統最高規格，仍遇到兩道擴散模型的物理天花板：① <strong>中文字必變亂碼</strong>（請看右方 1:1 放大圖，桌上《法華經講義》五個字經 3D VAE 重畫後變成無法辨識的筆畫，這在三師爸原倉手冊亦有明文提示「畫面中文須靠後製」）；② <strong>20 分鐘算力過重</strong>：L4 跑 10 秒即需 45.6 分鐘，一集 20 分鐘需拆成約 120 段拼接、Colab L4 要算 <strong>約 90 小時、扣約 246 點</strong>（約 2.5 個月 Colab Pro 會員額度，按加購價折算約 <strong>NT$800</strong>），就算自配 RTX 5090 32GB 也需約 20～30 小時，與本機 30 分鐘 NT$0 的 SyncTalk_2D 相差百倍。</li>
+            <li><span class="kv-label">關於 H3 Director 外掛</span>外部常見的 <code>ComfyUI_MiniMaxH3_Director</code> 時間軸截圖（<code>seesee75-commits</code> / <code>AIMixer</code> 分支）<strong>並非新模型</strong>，底層載入的正是與版本 6 完全相同的 4 顆權重（<code>FL2VA</code> / <code>Ref2VA</code> + <code>FP16 Video VAE</code> + <code>Qwen3-VL 32B</code> + <code>Audio VAE</code>）。它的強項是把多段 5–10 秒分鏡排在時間軸上自動首尾銜接，非常適合用來幫製片廠做多鏡頭短劇，但不會改變底層 3D VAE 畫中文字會糊與推論耗時的物理限制。</li>
+            <li><span class="kv-label">環境與硬體</span>本機建議 24GB 以上顯存（INT8）或 RTX 5090 32GB ＋ 64GB 系統記憶體、44 GB 硬碟空間。</li>
+            <li><span class="kv-label">適合方向</span><strong>10 秒一鏡組成的戲劇短片、電影感預告片、品牌故事短片與 AI 短劇</strong>（包含版本 2 自動加戲版的運鏡節奏其實很有戲劇感，搭配 <code>H3 Director</code> 時間軸外掛收進製片廠「短劇創作組」非常合適，只需避開固定中文字道具與 20 分鐘固定機位講課）。</li>
+          </ul>
+          <div class="media-stack">
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/08c_minimax_h3_ref2va_shanshiba_10s.jpg" src="videos/08c_minimax_h3_ref2va_shanshiba_10s.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1920×540 原解析</span><strong>版本 6（平反實測・左右對照）</strong>｜三師爸正統 <code>Ref2VA + FP16 VAE + 14 步 + 10 秒</code>（右）vs YT 真人原片（左）：不僵硬、不鬥雞眼、零切鏡，還原 H3 真正實力。</div>
+            </div>
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/08d_minimax_h3_ref2va_shanshiba_solo_10s.jpg" src="videos/08d_minimax_h3_ref2va_shanshiba_solo_10s.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1344×768 原解析</span><strong>版本 6（單獨成片 1344×768）</strong>｜細看人物動作自然度與桌面書本細節。</div>
+            </div>
+            <div class="img-card">
+              <img src="images/qc_minimax_h3_ref2va_shanshiba_eyes.png" alt="版本6 1:1 眼睛與人臉自然度" />
+              <div class="cap">版本 6 1:1 放大（臉部與眼睛）：改回正統 Ref2VA + FP16 VAE 後，雙眼焦點正常、頭肩微動自然，已治好先前的鬥雞眼與僵硬問題。</div>
+            </div>
+            <div class="img-card">
+              <img src="images/qc_minimax_h3_ref2va_shanshiba_book.png" alt="版本6 書名中文字亂碼對照" />
+              <div class="cap">版本 6 1:1 放大（桌上書名）：左為原素材清楚的《法華經講義》，中、右兩張經 H3 3D VAE 整幀重編碼後五個中文字全變亂碼筆畫，證實整幀模型不適含中文教具的講課場景。</div>
+            </div>
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/06b_minimax_h3_local_untamed_drama.jpg" src="videos/06b_minimax_h3_local_untamed_drama.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1600×900 高清並排</span>版本 2｜本機 INT8 自動加戲版（右）：會自行切鏡頭運鏡，雖不適固定機位弘法，但戲劇張力與畫面表現不錯，適合短劇方向參考。</div>
+            </div>
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/06_minimax_h3_fal_cloud.jpg" src="videos/06_minimax_h3_fal_cloud.mp4"></video>
+<div class="media-caption"><span class="q-std">標準預覽壓縮（免單檔過大）</span>版本 1｜fal.ai 雲端 Max 768P（右）：10 餘秒處有無故光影變化，20 分鐘約 NT$3,744。</div>
+            </div>
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/07_minimax_h3_fl2va_8step.jpg" src="videos/07_minimax_h3_fl2va_8step.mp4"></video>
+<div class="media-caption"><span class="q-std">標準預覽壓縮（免單檔過大）</span>版本 3｜FL2VA 8-step 首尾雙鎖 15 秒段（右）：因超過 12 秒上限，下半場中途切出黃燈籠畫面。</div>
+            </div>
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/08_minimax_h3_cn_4step_vs_src.jpg" src="videos/08_minimax_h3_cn_4step_vs_src.mp4"></video>
+<div class="media-caption"><span class="q-std">標準預覽壓縮（免單檔過大）</span>版本 4｜ControlNet 4-step 頭身遮罩（右）vs 原素材（左）：零切鏡但 4 步重畫出現雙眼鬥雞眼與書名模糊。</div>
+            </div>
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/08b_minimax_h3_cn8_eyelock_vs_src.jpg" src="videos/08b_minimax_h3_cn8_eyelock_vs_src.mp4"></video>
+<div class="media-caption"><span class="q-std">標準預覽壓縮（免單檔過大）</span>版本 5｜ControlNet 8-step 靜圖嘴遮罩（右）vs 原素材（左）：因過鎖同首尾幀與靜圖，導致呆若木雞僅嘴動（此為反面參數教訓，已在版本 6 修正）。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. HeyGen -->
+      <div class="model-card" data-cat="short">
+        <div class="model-header">
+          <div>
+            <div class="model-title">4. HeyGen（國外商業雲端標竿）</div>
+            <div class="model-sub">成熟商業雲端服務，作為付費品質對照參考</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-warn">弘法 20 分鐘：不建議（費用高）</span>
+            <span class="badge b-warn">模型倉庫：雲端備選</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">實測耗時</span>免訓練；15 秒短片約 2～3 分鐘完成。</li>
+            <li><span class="kv-label">環境與硬體</span>免本地顯卡，但原始影音需上傳國外伺服器。</li>
+            <li><span class="kv-label">20 分鐘估算</span>約 25～40 分鐘；以每分鐘約 US$1.7 計，單集 20 分鐘約 <strong>NT$1,100（US$34）</strong>，長期量產負擔重。</li>
+            <li><span class="kv-label">品質樣貌</span>畫面穩定、對嘴節奏準，但屬通用口腔模型，細看牙齒偶偏白、口型略不像本人。</li>
+            <li><span class="kv-label">適合方向</span>緊急外語翻譯對嘴短片、臨時 1～3 分鐘對外致詞、作為定期品質對照標竿。</li>
+          </ul>
+          <div class="media-box">
+            <video controls preload="metadata" playsinline webkit-playsinline poster="posters/01_feathertalk_vs_heygen.jpg" src="videos/01_feathertalk_vs_heygen.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1920×540 原解析</span>右半邊為 HeyGen 同條件 15 秒實測表現（左為 FeatherTalk）。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. InfiniteTalk -->
+      <div class="model-card" data-cat="short">
+        <div class="model-header">
+          <div>
+            <div class="model-title">5. InfiniteTalk 14B FP8 V2V（去綠幕修正版，g=1.5）</div>
+            <div class="model-sub">Wan2.1 14B 串流影片對影片擴散模型（4-step 加速）</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-no">弘法 20 分鐘：不建議</span>
+            <span class="badge b-warn">模型倉庫：條件入庫（限社群短影音）</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">實測耗時</span>免訓練；AutoDL RTX 4080 跑 30 秒實測 <strong>87.4 分鐘</strong>（11 段串流拼接）。</li>
+            <li><span class="kv-label">環境與硬體</span>需 32GB 顯存（實測峰值 31.0 GB）、權重 31 GB。</li>
+            <li><span class="kv-label">20 分鐘估算</span>AutoDL 4080 約 <strong>58 小時、約 NT$410</strong>（RTX 5090 也需約 28 小時）。</li>
+            <li><span class="kv-label">品質樣貌</span>切除原素材第 0 幀綠幕後，初版全片發綠問題已完全消除，光影與機位很穩；但仍屬全臉重繪，<strong>第 29 秒可見人物雙眼突然放大</strong>，且說話神態偏用力，不如高老師本人平和。</li>
+            <li><span class="kv-label">適合方向</span><strong>15～30 秒社群短影音、品牌人物宣講、需要表情張力的宣傳短片</strong>。</li>
+          </ul>
+          <div class="media-box">
+            <video controls preload="metadata" playsinline webkit-playsinline poster="posters/04_infinitetalk_clean_v2v.jpg" src="videos/04_infinitetalk_clean_v2v.mp4"></video>
+<div class="media-caption"><span class="q-hd">HD 1920×540 高清並排</span>InfiniteTalk 14B 去綠幕修正版（右）vs YT 真人原片（左）；請留意 29 秒處眼神放大與說話用力感。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. HunyuanVideo-Avatar -->
+      <div class="model-card" data-cat="short">
+        <div class="model-header">
+          <div>
+            <div class="model-title">6. 騰訊 HunyuanVideo-Avatar 13B FP8</div>
+            <div class="model-sub">騰訊開源 13B 單圖驅動表情與手勢模型</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-no">弘法 20 分鐘：不建議</span>
+            <span class="badge b-warn">模型倉庫：觀察保留（待高顯存）</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">實測耗時</span>免訓練；AutoDL RTX 4080 跑 16.2 秒（405 幀）實測 <strong>69.9 分鐘</strong>。</li>
+            <li><span class="kv-label">環境與硬體</span>32GB 顯卡僅能跑 832×448（峰值 32.1 GB）；拉至 704p 清晰度需 48～80GB 顯卡。</li>
+            <li><span class="kv-label">20 分鐘估算</span>AutoDL 4080 約 <strong>86 小時、約 NT$610</strong>。</li>
+            <li><span class="kv-label">品質樣貌</span>機位零切換、<strong>表情生動且能自然帶出講話手勢</strong>；但受限於 448p 解析度，整張畫面與書名明顯偏糊，且推論過慢。</li>
+            <li><span class="kv-label">適合方向</span><strong>10～15 秒需要生動表情與手勢的說書角色、虛擬主持開場白</strong>（未來若有 80GB 顯存環境可再評估）。</li>
+          </ul>
+          <div class="media-box">
+            <video controls preload="metadata" playsinline webkit-playsinline poster="posters/05_hunyuan_avatar_13b.jpg" src="videos/05_hunyuan_avatar_13b.mp4"></video>
+<div class="media-caption"><span class="q-std">標準預覽壓縮（原片本身 448p）</span>騰訊 HunyuanVideo-Avatar 13B（右，16.2 秒）vs YT 真人原片（左）；表情與手勢生動但整體偏模糊。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. MuseTalk 1.5 -->
+      <div class="model-card" data-cat="short">
+        <div class="model-header">
+          <div>
+            <div class="model-title">7. MuseTalk 1.5（開源 MIT 通用 2D 貼嘴）</div>
+            <div class="model-sub">免單人訓練、低顯存高速對嘴工具</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-no">弘法正式片：不建議</span>
+            <span class="badge b-warn">模型倉庫：條件入庫（快速草稿工具）</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">實測耗時</span>免訓練；30 秒約 <strong>45 秒</strong>。</li>
+            <li><span class="kv-label">環境與硬體</span>僅吃約 6 GB 顯存，本機 RTX 3060 8GB 即可免費執行。</li>
+            <li><span class="kv-label">20 分鐘估算</span>本機約 <strong>30 分鐘、NT$0</strong>。</li>
+            <li><span class="kv-label">品質樣貌</span>對嘴節奏尚可且眼睛背景不動，但因未針對個人訓練，嘴部屬於通用重畫，細看嘴型不像本人。</li>
+            <li><span class="kv-label">適合方向</span><strong>未建檔人物的臨時試拍、配音腳本快速草稿預覽</strong>。</li>
+          </ul>
+          <div class="media-box">
+            <video controls preload="metadata" playsinline webkit-playsinline poster="posters/10_musetalk_15.jpg" src="videos/10_musetalk_15.mp4"></video>
+<div class="media-caption"><span class="q-std">標準預覽壓縮（免單檔過大）</span>MuseTalk 1.5（右）vs YT 真人原片（左）。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Wan2.2-S2V -->
+      <div class="model-card" data-cat="drop">
+        <div class="model-header">
+          <div>
+            <div class="model-title">8. Wan2.2-S2V-14B FP8</div>
+            <div class="model-sub">阿里通義 14B 語音驅動整幀模型</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-no">淘汰</span>
+            <span class="badge b-no">模型倉庫：不入庫</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">實測耗時</span>AutoDL RTX 4080 跑 30 秒耗時 <strong>55 分鐘</strong>。</li>
+            <li><span class="kv-label">環境與硬體</span>需 24～32GB 顯存（峰值 22.8 GB）。</li>
+            <li><span class="kv-label">20 分鐘估算</span>AutoDL 4080 約 <strong>36 小時、約 NT$255</strong>。</li>
+            <li><span class="kv-label">品質樣貌</span>畫面光影持續出現無意義明暗閃爍，整張臉明顯重畫且嘴型神態與本人落差大。</li>
+            <li><span class="kv-label">適合方向</span>無推薦場景（同類短片需求改用 InfiniteTalk 14B 或 MiniMax-H3）。</li>
+          </ul>
+          <div class="media-box">
+            <video controls preload="metadata" playsinline webkit-playsinline poster="posters/09_wan22_s2v_14b.jpg" src="videos/09_wan22_s2v_14b.mp4"></video>
+<div class="media-caption"><span class="q-std">標準預覽壓縮（免單檔過大）</span>Wan2.2-S2V-14B（右）vs YT 真人原片（左）。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. LatentSync 1.6 -->
+      <div class="model-card" data-cat="drop">
+        <div class="model-header">
+          <div>
+            <div class="model-title">9. LatentSync 1.6（實測 g=1.5 與 g=2.2）</div>
+            <div class="model-sub">通用 2D 擴散局部對嘴模型</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-no">淘汰</span>
+            <span class="badge b-no">模型倉庫：不入庫</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">實測耗時</span>Colab L4 跑 30 秒約 <strong>3 分鐘</strong>。</li>
+            <li><span class="kv-label">環境與硬體</span>需約 8～10 GB 顯存。</li>
+            <li><span class="kv-label">20 分鐘估算</span>本機約 <strong>2 小時、NT$0</strong>。</li>
+            <li><span class="kv-label">品質樣貌</span>低導引張嘴不足且語速快出現白唇；拉高導引（g=2.2）閃光白唇更嚴重，不符正式標準。</li>
+            <li><span class="kv-label">適合方向</span>無推薦場景（由 SyncTalk_2D / FeatherTalk / MuseTalk 取代）。</li>
+          </ul>
+          <div class="media-box">
+            <video controls preload="metadata" playsinline webkit-playsinline poster="posters/11_latentsync_16.jpg" src="videos/11_latentsync_16.mp4"></video>
+<div class="media-caption"><span class="q-std">標準預覽壓縮（免單檔過大）</span>LatentSync 1.6 g=2.2（右）vs YT 真人原片（左）。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. JoyVASA -->
+      <div class="model-card" data-cat="drop">
+        <div class="model-header">
+          <div>
+            <div class="model-title">10. JoyVASA + LivePortrait</div>
+            <div class="model-sub">3D 關鍵點驅動變形方案</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-no">淘汰</span>
+            <span class="badge b-no">模型倉庫：不入庫</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">實測耗時</span>Colab L4 跑 30 秒約 <strong>2 分鐘</strong>。</li>
+            <li><span class="kv-label">環境與硬體</span>需約 7 GB 顯存。</li>
+            <li><span class="kv-label">20 分鐘估算</span>本機約 <strong>1.3 小時、NT$0</strong>。</li>
+            <li><span class="kv-label">品質樣貌</span>五官細節嚴重模糊，不達實拍人像播出水準。</li>
+            <li><span class="kv-label">適合方向</span>僅適低畫質趣味頭像，不納入製片庫。</li>
+          </ul>
+          <div class="media-box">
+            <video controls preload="metadata" playsinline webkit-playsinline poster="posters/12_joyvasa_liveportrait.jpg" src="videos/12_joyvasa_liveportrait.mp4"></video>
+<div class="media-caption"><span class="q-std">標準預覽壓縮（免單檔過大）</span>JoyVASA + LivePortrait（右）vs YT 真人原片（左）。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. InsTaG & 原版 3D SyncTalk -->
+      <div class="model-card" data-cat="drop">
+        <div class="model-header">
+          <div>
+            <div class="model-title">11. InsTaG（3DGS）與原版 3D SyncTalk（未實跑說明）</div>
+            <div class="model-sub">個人化 3D 頭部重建路線</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-neu">未實跑（卡在官方授權檔）</span>
+            <span class="badge b-neu">模型倉庫：待觀察</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">為何未實跑</span>硬性依賴瑞士巴塞爾大學 <code>01_MorphableModel.mat</code>（BFM 2009），需人工實名申請非商業學術授權，且綁定舊版 CUDA 11.3 / PyTorch 1.12。</li>
+            <li><span class="kv-label">為何改用 SyncTalk_2D</span>原作者官方首頁已建議改用免授權、支援新版顯卡的 <strong>SyncTalk_2D</strong>；且正面講課遇眼鏡反光與細字背景，2D 局部貼嘴穩定度明顯高於 3D 整頭重繪。</li>
+            <li><span class="kv-label">後續選項</span>僅在未來有「大角度轉頭 3D 虛擬人」需求時，再向巴塞爾大學申請授權補測。</li>
+          </ul>
+          <div class="panel" style="margin:0; background:#f8fafc;">
+            <div style="font-weight:700; margin-bottom:6px;">實話小結</div>
+            <p style="margin:0; font-size:13.5px; color:#475569;">面對數十位弘法師資、固定正面機位、每集 20 分鐘的高頻量產，<strong>SyncTalk_2D 1080p 普修版</strong>已實證可零授權障礙直接上線，不需為舊 3D 架構卡關。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 六、製片廠模型倉庫分級 -->
+    <section id="sec-warehouse">
+      <h2>六、台萊塢製片廠「對嘴／數位人模型倉庫」分級清單</h2>
+      <div class="panel">
+        <div class="summary-grid">
+          <div class="summary-box" style="border-top:4px solid var(--ok);">
+            <div class="k">第一梯隊｜正式入庫（長片量產主力）</div>
+            <div class="v">SyncTalk_2D（1080p 普修滿血版）</div>
+            <div class="note">專責 10～25 分鐘弘法講課與教學長片唯一主力。建立「師資專屬權重庫」（每位 47 MB），配合 RTX 5060 Ti 16GB 或現有 RTX 3060 即可全程本機免費訓練與量產。（既有 FeatherTalk 保留作為前期已建檔素材之二線支援）</div>
+          </div>
+          <div class="summary-box" style="border-top:4px solid var(--warn);">
+            <div class="k">第二梯隊｜條件入庫（短劇與特殊專案）</div>
+            <div class="v">MiniMax-H3（Ref2VA ＋ H3 Director）、InfiniteTalk 14B、Hunyuan-Avatar、MuseTalk 1.5、HeyGen</div>
+            <div class="note">依專案類型調用：電影感多鏡頭短劇／預告用 MiniMax-H3（含 <code>H3 Director</code>）；15–30 秒社群宣講用 InfiniteTalk；帶手勢說書用 Hunyuan；免訓練快速草稿用 MuseTalk；急件外語短片用 HeyGen。</div>
+          </div>
+          <div class="summary-box" style="border-top:4px solid var(--no);">
+            <div class="k">第三梯隊｜不入庫（實測淘汰）</div>
+            <div class="v">Wan2.2-S2V、LatentSync 1.6、JoyVASA、fal.ai MiniMax-H3</div>
+            <div class="note">分別因光影閃爍、閃光白唇、嚴重模糊或單集費用過高（NT$3,744/20分）淘汰。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 七、帳單與關機紀錄 -->
+    <section id="sec-billing">
+      <h2>七、本次實測雲端算力結算與關機確認</h2>
+      <div class="panel">
+        <ul class="kv-list">
+          <li><span class="kv-label">AutoDL 雲端</span>實例 <code>8f0d40a27c-a105d21f</code>（RTX 4080 32GB）已確實關機（<code>运行中: 0</code>），剩餘餘額 <strong>¥20.91</strong>（全期累計消費 ¥32.80 ≈ NT$146，其中高老師 1080p 120 輪重訓僅花 ¥4.57 ≈ NT$20）。</li>
+          <li><span class="kv-label">Google Colab Pro</span>所有 GPU 階段已確實停止（<code>Active assignments: 0</code>、計費率 <code>0.00/hr</code>），最終剩餘 <strong>719.72 單元</strong>（本次補跑 MiniMax-H3 版本 6 三師爸正統 <code>Ref2VA</code> 10 秒平反版共花 2.27 單元 ≈ NT$7.5）。</li>
+          <li><span class="kv-label">本機歸檔資產</span>高老師 1080p 120 輪專屬權重（<code>SyncTalk2D_MasterGao_1080p_120ep_119.pth</code>，47 MB）與普修版共用推論腳本（<code>SyncTalk2D_Universal_Inference_普修版.py</code>）已永久保存於 E 槽，隨時可納入製片廠管線。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    台萊塢製片廠模型實測評估報告（2026-12-30 終版）
+  </footer>
+
+  <script>
+    function filterCards(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.model-card').forEach(card => {
+        const cats = (card.getAttribute('data-cat') || '').split(' ');
+        card.style.display = (cat === 'all' || cats.includes(cat)) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
