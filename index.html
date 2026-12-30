@@ -373,22 +373,24 @@
   <main class="wrap">
     <!-- 30 秒人話結論（免讀長文先看這段） -->
     <div class="tldr-box" id="sec-tldr">
-      <h2>30 秒看完結論（白話重點，後面都是詳細數據與實測影片）</h2>
+      <h2>30 秒看完重點（白話摘要，後面附完整數據與實測影片）</h2>
       <ul class="tldr-list">
-        <li><strong>最根本的第一關：有沒有經過「老師本人訓練」？</strong><br />
-          現在網路上（Threads、YouTube 等）常看到很驚豔的新 AI 影片模型，丟一張照片就能自己演一齣戲、表情和運鏡都很強；<strong>但那些模型適合虛構角色或陌生人，用在弘法講課有一個本質盲點——講課的老師，學員們都認識、看了很多年，不能講起話來跟本人完全不一樣。</strong>未經該位老師訓練的通用模型，再強都是 AI 憑空重畫「一個長得像的人在演講」，熟人一眼就會覺得嘴型、牙齒和神韻不對勁。<strong>有沒有針對老師本人做專屬嘴型訓練，這才是最核心的門檻；過了這關，後面才是畫質、時間與成本的評估。</strong></li>
-        <li><strong>弘法 20 分鐘唯一主推：SyncTalk_2D（1080p 普修滿血版）</strong><br />
-          單論「像不像老師本人」這件事本身，<strong>SyncTalk_2D 就直接勝過 MiniMax-H3（包含三師爸正統版）與各類 14B 重畫大模型</strong>——它先拿老師本人 3 分鐘實拍原片訓練專屬嘴模，講話的唇齒開合與神態直接學自本人，且<strong>只換嘴巴、完全不動原片</strong>，眼鏡、眼神、黑海青衣領和桌上《法華經講義》中文字 100% 維持原本 1080p 清晰度，零變形、零抽卡。相較先前花了不少回合反覆調校的 FeatherTalk，SyncTalk_2D 普修版一次標準訓練就達標，品質與量產效率都更成熟。</li>
-        <li><strong>進一步看時間與成本，為什麼不選 MiniMax-H3（含三師爸正統版）做弘法？</strong><br />
-          我們連同三師爸公開的正統參數共實測了 6 個版本：① <strong>畫面與字體硬傷</strong>：整張重畫下，就算開最高規格，桌上《法華經講義》五個中文字依然全變亂碼（三師爸原倉手冊也明寫中文須靠後製）；② <strong>長片過於耗時</strong>：單段超過 10 秒易自己切鏡頭，實測 L4 跑 10.1 秒純推論要 45.6 分鐘，一集 20 分鐘得拆約 120 段拼接、L4 跑約 <strong>90 小時</strong>（換 RTX 5090 也需約 <strong>20～30 小時</strong>）；③ <strong>算力成本懸殊</strong>：雲端 API（fal.ai 768P）一集 20 分鐘約 <strong>NT$3,744</strong>（1080P 更貴）；Colab Pro 會員扣點跑 L4（官方加購 100 點＝US$9.99 ≈ NT$325）單集純推論要扣約 <strong>246 點</strong>（吃掉約 2.5 個月額度，按加購價折算約 <strong>NT$800／集</strong>）；自建本機跑順則須配 <strong>RTX 5090 32GB ＋ 64GB 記憶體</strong>（整機十餘萬元）。</li>
-        <li><strong>主推方案成本與日後分工準則：</strong><br />
-          <strong>SyncTalk_2D</strong> 訓練與產片皆留在自家電腦：現有 RTX 3060 可掛夜機訓練；升級一張 <strong>RTX 5060 Ti 16GB</strong>（顯卡約一萬多台幣），每位老師一次性訓練約 4～5 小時（偶爾租雲端建檔一次僅約 NT$20），之後<strong>每產一集 20 分鐘只要約 20～25 分鐘、邊際成本 NT$0</strong>。往後網路上再出現新的「丟一張圖就能演戲」模型（如 <strong>MiniMax-H3</strong>、<code>H3 Director</code>、InfiniteTalk），都收進製片廠拍 <strong>10～30 秒短劇、預告與情境短片</strong>；20 分鐘弘法講課，則堅守「經本人訓練、高度還原」的 <strong>SyncTalk_2D</strong> 主線。</li>
+        <li><strong>先講最關鍵的觀察：兩種工具各有舞台，關鍵在「熟面孔需不需要本人訓練」</strong><br />
+          這陣子大家關注的 <strong>MiniMax-H3（包含三師爸的完整作法）</strong> 我們全部實跑過了，照正統參數跑起來確實很有水準，畫面自然、帶情緒也帶運鏡，<strong>拿來做 10～30 秒的短劇、活動預告或情境短片非常合適</strong>。不過實際套用到 <strong>20 分鐘弘法講課</strong>時，因為講課的老師學員們都很熟悉、看了很多年，這類「給一張照片就能演戲」的通用模型沒有學過老師本人的說話習慣，細看嘴型和神韻還是跟原人有些距離；<strong>有沒有經過老師本人原片的專屬訓練，其實是決定「像不像老師本人」最核心的第一步，過了這關再往下看畫質、時間與成本，分工就會非常清楚。</strong></li>
+        <li><strong>20 分鐘弘法講課主推：SyncTalk_2D（1080p 普修滿血版）</strong><br />
+          單看「對嘴自然度與像不像老師本人」，有做本人專屬訓練的 <strong>SyncTalk_2D</strong> 表現最穩：先拿老師 3 分鐘實拍原片練出專屬嘴模，生成時<strong>只替換嘴巴、不動原本畫面</strong>，嘴型牙齒就是老師本人，眼鏡、眼神、黑衣領和桌上《法華經講義》中文字 100% 維持原本 1080p 清晰度。比起我們之前花了不少回合反覆調整的 FeatherTalk，SyncTalk_2D 普修版一次標準訓練就能過關，流程更單純、成片也更俐落。</li>
+        <li><strong>再往下看畫質、時間與成本的實際落差：</strong><br />
+          ① <strong>MiniMax-H3（含三師爸正統版，共測 6 版）</strong>：整張畫面重畫的特性讓桌上《法華經講義》五個中文字會變糊（原倉手冊也有提醒畫面中文得靠後製）；另因單段建議 10 秒內，實測 L4 跑 10.1 秒純推論約 45.6 分鐘，換算一集 20 分鐘需拆約 120 段、L4 約 <strong>90 小時</strong>（RTX 5090 也約 <strong>20～30 小時</strong>）。費用方面，雲端 API（fal.ai 768P）單集約 <strong>NT$3,744</strong>（1080P 更高）；用 Colab Pro 會員扣點跑 L4（官方加購 100 點＝US$9.99 ≈ NT$325）單集純推論約扣 <strong>246 點</strong>（約 2.5 個月額度，按加購價折算約 <strong>NT$800／集</strong>）；自建本機跑順則需配到 <strong>RTX 5090 32GB ＋ 64GB 記憶體</strong>（整機十餘萬元）。<br />
+          ② <strong>SyncTalk_2D（普修版）</strong>：訓練和產片都能在自家電腦完成——現有 RTX 3060 可掛夜機訓練；若升級一張 <strong>RTX 5060 Ti 16GB</strong>（顯卡約一萬多台幣），約 4～5 小時就訓完一位老師（偶爾租雲端建檔一次也僅約 NT$20），之後<strong>每產一集 20 分鐘只要約 20～25 分鐘、邊際成本 NT$0</strong>。</li>
+        <li><strong>一句話分工建議：</strong><br />
+          好工具都留著用、各司其職——<strong>20 分鐘弘法講課長片</strong>走經本人訓練、保真還原的 <strong>SyncTalk_2D</strong> 主線；<strong>MiniMax-H3</strong>（含自動加戲版與 <code>H3 Director</code> 時間軸外掛）與 <strong>InfiniteTalk</strong> 則收進製片廠的<strong>短劇、預告與情境短片</strong>工具庫，往後有新模型也能沿用這套原則快速歸位。</li>
       </ul>
       <div class="tldr-actions">
         <a class="tldr-btn" href="#card-synctalk2d">直接看主推：SyncTalk_2D 1080p 成片</a>
-        <a class="tldr-btn sec" href="#card-minimaxh3">直接看 MiniMax-H3 六版實測與書名亂碼圖</a>
+        <a class="tldr-btn sec" href="#card-minimaxh3">直接看 MiniMax-H3 六版實測與書名對照圖</a>
         <a class="tldr-btn sec" href="#sec-table">直接看 20 分鐘成本總表</a>
       </div>
+    </div>
     </div>
     </div>
     </div>
