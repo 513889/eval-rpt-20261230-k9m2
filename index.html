@@ -2,7 +2,6 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>弘法講課與數位人對嘴模型實測評估報告（2026-12-30 終版）</title>
   <style>
@@ -353,7 +352,7 @@
 
   <div class="play-tip" id="play-tip-banner">
     <div class="wrap">
-      <strong>線上高清互動版：</strong>支援手機（LINE 內建瀏覽器 / Safari / Chrome）與電腦直接點開串流播放全部 19 支實測影片，免下載、免解壓；點擊影片右下角可切換全螢幕比對細節。
+      <strong>播放小提醒：</strong>若使用資料夾分享包，請先將壓縮檔完整解壓後，以 Edge / Chrome 開啟 <code>index.html</code>；若使用「<strong>單檔免解壓版（.html）</strong>」，直接雙擊用瀏覽器開啟即可播放全部內嵌影片，不需外掛任何檔案。
     </div>
   </div>
 
@@ -399,7 +398,7 @@
         <div class="quality-notice">
       <strong>關於報告內嵌影片的畫質分級說明（避免放大檢視產生誤會）：</strong><br />
       為兼顧檔案便於傳送與細節可判讀性，本報告內嵌影片採「<strong>前段班高清、次要／淘汰組標準預覽</strong>」雙級封裝：<br />
-      ① <span class="q-hd">HD 高清</span> <strong>核心候選與關鍵對照（10 支）</strong>：包含 YT 真人基準、<strong>SyncTalk_2D 1080p 普修版（原解析 1920×1080 與 1920×540 並排）</strong>、<strong>FeatherTalk</strong>、<strong>HeyGen</strong>、<strong>MiniMax-H3 三師爸正統 Ref2VA（原解析 1344×768 與 1920×540 並排）</strong>、自動加戲版與 InfiniteTalk 14B，均以高碼率高清封裝，<strong>點開全螢幕即可清楚比對嘴唇、牙齒、眼鏡、黑衣領與桌上《法華經講義》文字差異</strong>。<br />
+      ① <span class="q-hd">HD 高清</span> <strong>核心候選與關鍵對照（12 支）</strong>：包含 YT 真人基準、<strong>SyncTalk_2D 1080p 普修版（原解析 1920×1080 與 1920×540 並排）</strong>、<strong>FeatherTalk</strong>、<strong>HeyGen</strong>、<strong>MiniMax-H3 三師爸正統 Ref2VA（原解析 1344×768 與 1920×540 並排）</strong>、自動加戲版、InfiniteTalk 14B 與 Meta Muse Video 2（720p 與 1920×540 並排），均以高碼率高清封裝，<strong>點開全螢幕即可清楚比對嘴唇、牙齒、眼鏡、黑衣領與桌上《法華經講義》文字差異</strong>。<br />
       ② <span class="q-std">預覽壓縮</span> <strong>次要／已淘汰版本（9 支）</strong>：為避免單檔過大，已適度壓縮至 1280px 預覽規格，<strong>若放大略顯柔和屬檔案壓縮所致，並非模型原始母檔全貌</strong>；全部無壓縮高碼率母檔均留存於本機歸檔庫供隨時調閱。
     </div>
 
@@ -407,7 +406,7 @@
     <section id="sec-exec">
       <h2>一、核心結論與本機量產配置</h2>
       <div class="panel">
-        <p>本次評估使用正國老師同一段連續講課原片，實地完成 14 套開源與商業對嘴／數位人模型測試（包含 MiniMax-H3 從未馴服自動加戲、雲端版、鎖遮罩版，一直到依三師爸開源原倉正統規範重跑的 <code>Ref2VA + FP16 VAE</code> 平反版），並將既有的 <strong>FeatherTalk</strong> 與 <strong>HeyGen</strong> 納入同一標準評比。所有時間與費用統一換算為<strong>單集 20 分鐘（1,200 秒）</strong>。</p>
+        <p>本次評估使用正國老師同一段連續講課原片，實地完成 15 套開源與商業對嘴／數位人模型測試（包含 MiniMax-H3 從未馴服自動加戲、雲端版、鎖遮罩版，一直到依三師爸開源原倉正統規範重跑的 <code>Ref2VA + FP16 VAE</code> 平反版），並將既有的 <strong>FeatherTalk</strong> 與 <strong>HeyGen</strong> 納入同一標準評比。所有時間與費用統一換算為<strong>單集 20 分鐘（1,200 秒）</strong>。</p>
         <div class="summary-grid">
           <div class="summary-box" style="border-top:4px solid var(--ok);">
             <div class="k">20 分鐘弘法講課｜最終主推路線</div>
@@ -619,6 +618,16 @@
               <td>僅在未來需要「大角度轉頭 3D 數位人」時再申請授權補測；正面講課由免授權新版 SyncTalk_2D 勝任</td>
               <td><span class="badge b-neu">待觀察</span></td>
             </tr>
+            <tr>
+              <td><strong>13. Meta Muse Video 2（fal.ai 閉源雲端 R2V）</strong></td>
+              <td>閉源雲端多圖＋音色參考一體生成（720p 24fps）</td>
+              <td>fal.ai 雲端 API（免本地顯卡；影音須上傳國外伺服器）</td>
+              <td>免訓練<br />30 秒實測推論：<strong>2 分 8 秒</strong>（US$2.40 / NT$78）</td>
+              <td>雲端拆 40 段：<br /><strong>約 85 分 / NT$3,120（US$96）</strong></td>
+              <td><span class="badge b-warn">不適弘法原聲對嘴</span></td>
+              <td>臉部與眼鏡還原佳、30 秒機位零飄移；但實測不支援外部原聲 WAV 逐幀對嘴（會重合成語音與節奏），且 720p 使《法華經講義》「講義」與小字糊化變形</td>
+              <td><span class="badge b-warn">條件入庫（30 秒內商案短片）</span></td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -628,9 +637,9 @@
     <section id="sec-cards">
       <h2>五、各模型詳細評估檔案與內嵌實測影片</h2>
       <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterCards('all', this)">全部模型（11 張檔案卡）</button>
+        <button class="filter-btn active" onclick="filterCards('all', this)">全部模型（12 張檔案卡）</button>
         <button class="filter-btn" onclick="filterCards('main', this)">弘法 20 分鐘主力（2）</button>
-        <button class="filter-btn" onclick="filterCards('short', this)">短劇／短影音／輔助（5）</button>
+        <button class="filter-btn" onclick="filterCards('short', this)">短劇／短影音／輔助（6）</button>
         <button class="filter-btn" onclick="filterCards('drop', this)">淘汰／待授權（4）</button>
       </div>
 
@@ -1003,6 +1012,49 @@
           </div>
         </div>
       </div>
+
+      <!-- Meta Muse Video 2 補測 -->
+      <div class="model-card" data-cat="short">
+        <div class="model-header">
+          <div>
+            <div class="model-title">13. Meta Muse Video 2（fal.ai 閉源雲端 R2V・30 秒同條件補測）</div>
+            <div class="model-sub">單圖鎖臉＋音色參考一體出片（720p 24fps）｜實測不支援外部原聲 WAV 逐幀對嘴，僅適 30 秒內商案短片</div>
+          </div>
+          <div class="badges">
+            <span class="badge b-warn">條件入庫（商案短片）</span>
+            <span class="badge b-no">不適弘法原聲長片</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul class="kv-list">
+            <li><span class="kv-label">實測規格與費用</span>呼叫 <code>meta/muse-video-2/reference-to-video</code>（@Image1 高老師棚拍靜圖 ＋ @Audio1 30 秒講課原聲 WAV），輸出 1280×720 / 24fps / 30.0 秒，實測總耗時 <strong>2 分 8 秒</strong>，實付 <strong>US$2.40（約 NT$78）</strong>（費率 US$0.08/秒）。</li>
+            <li><span class="kv-label">第一關：本人訓練與原聲對嘴</span>屬於免訓練的閉源通用模型。優點是 30 秒內臉部五官、無框眼鏡、自然眨眼與固定機位還原度相當高，全程零切鏡、零穿幫；但關鍵限制在於<strong>不支援嚴格的外部原聲 WAV 逐幀對嘴</strong>——即便傳入原聲並下達官方 <code>The audio directly copies @Audio1</code> 指令，實測輸出音軌與高老師原聲的音量包絡相關係數僅 <code>0.038</code>（最佳延遲亦僅 <code>0.208</code>），模型仍會把原聲當作音色參考自行重新合成語音與節奏，無法保證弘法講課一字不差。</li>
+            <li><span class="kv-label">1:1 放大驗圖</span>眼睛、無框眼鏡與臉型穩定自然，沒有鬥雞眼或怪牙；但 720p 整幀生成會壓損細部文字，桌上《法華經講義》中「法華經」外型大致可辨，「講義」二字已明顯糊化變形，下方英文小字與「第二十五輯」完全變成無法辨識的色塊。</li>
+            <li><span class="kv-label">第二關：20 分鐘換算</span>若硬拆 40 段跑 20 分鐘單集，耗時約 <strong>85 分鐘</strong>、費用高達 <strong>US$96.00（約 NT$3,120／集）</strong>，且原始影音須上傳國外雲端，與本機免費且 100% 保留 1080p 原字與原聲的 SyncTalk_2D 不在同一賽道。</li>
+            <li><span class="kv-label">製片廠定位</span><strong>弘法講課長片不採用</strong>；歸入第二梯隊，定位為錢錢製片廠的<strong>「30 秒以內商業形象短片／微劇情／廣告一體直出」</strong>主力工具（2 分鐘交片、一支約 NT$78，免訓練免搭環境）。</li>
+          </ul>
+          <div class="media-grid">
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/13_muse_video_2_vs_yt.jpg" src="videos/13_muse_video_2_vs_yt.mp4"></video>
+              <div class="media-caption"><span class="q-hd">HD 1920×540 高清並排</span> 左：YT 真人黃金原片 ｜ 右：Meta Muse Video 2 720p 30 秒實測（保留模型實出音軌，可直接聽出語音已被重合成、未照原 WAV 逐幀對嘴）</div>
+            </div>
+            <div class="media-box">
+              <video controls preload="metadata" playsinline webkit-playsinline poster="posters/13b_muse_video_2_solo.jpg" src="videos/13b_muse_video_2_solo.mp4"></video>
+              <div class="media-caption"><span class="q-hd">HD 720p 原解析</span> Meta Muse Video 2 30 秒獨片（1280×720 / 24fps，2 分 8 秒出片，US$2.40）</div>
+            </div>
+          </div>
+          <div class="media-grid" style="margin-top:12px;">
+            <div class="media-box">
+              <img src="images/qc_muse_v2_eyes_mouth.png" alt="Muse Video 2 1:1 眼睛與嘴部驗圖" />
+              <div class="media-caption">1:1 臉部／眼鏡／嘴部四點放大驗圖（t=0.5s、5s、15s、28s）：五官與無框眼鏡穩定像本人、眨眼自然，嘴型為通用中文口型</div>
+            </div>
+            <div class="media-box">
+              <img src="images/qc_muse_v2_book_text.png" alt="Muse Video 2 1:1 法華經講義文字驗圖" />
+              <div class="media-caption">1:1 桌上《法華經講義》2 倍放大驗圖：「法華經」輪廓尚可辨，「講義」筆畫糊化變形，下方小字與輯數完全亂碼</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 六、製片廠模型倉庫分級 -->
@@ -1017,8 +1069,8 @@
           </div>
           <div class="summary-box" style="border-top:4px solid var(--warn);">
             <div class="k">第二梯隊｜條件入庫（短劇與特殊專案）</div>
-            <div class="v">MiniMax-H3（Ref2VA ＋ H3 Director）、InfiniteTalk 14B、Hunyuan-Avatar、MuseTalk 1.5、HeyGen</div>
-            <div class="note">依專案類型調用：電影感多鏡頭短劇／預告用 MiniMax-H3（含 <code>H3 Director</code>）；15–30 秒社群宣講用 InfiniteTalk；帶手勢說書用 Hunyuan；免訓練快速草稿用 MuseTalk；急件外語短片用 HeyGen。</div>
+            <div class="v">MiniMax-H3（Ref2VA ＋ H3 Director）、InfiniteTalk 14B、Hunyuan-Avatar、MuseTalk 1.5、HeyGen、Meta Muse Video 2</div>
+            <div class="note">依專案類型調用：電影感多鏡頭短劇／預告用 MiniMax-H3（含 <code>H3 Director</code>）；15–30 秒社群宣講用 InfiniteTalk；帶手勢說書用 Hunyuan；免訓練快速草稿用 MuseTalk；急件外語短片用 HeyGen；30 秒內商業形象短片／微劇情一體直出用 Meta Muse Video 2。</div>
           </div>
           <div class="summary-box" style="border-top:4px solid var(--no);">
             <div class="k">第三梯隊｜不入庫（實測淘汰）</div>
@@ -1037,6 +1089,7 @@
           <li><span class="kv-label">AutoDL 雲端</span>實例 <code>8f0d40a27c-a105d21f</code>（RTX 4080 32GB）已確實關機（<code>运行中: 0</code>），剩餘餘額 <strong>¥20.91</strong>（全期累計消費 ¥32.80 ≈ NT$146，其中高老師 1080p 120 輪重訓僅花 ¥4.57 ≈ NT$20）。</li>
           <li><span class="kv-label">Google Colab Pro</span>所有 GPU 階段已確實停止（<code>Active assignments: 0</code>、計費率 <code>0.00/hr</code>），最終剩餘 <strong>719.72 單元</strong>（本次補跑 MiniMax-H3 版本 6 三師爸正統 <code>Ref2VA</code> 10 秒平反版共花 2.27 單元 ≈ NT$7.5）。</li>
           <li><span class="kv-label">本機歸檔資產</span>高老師 1080p 120 輪專屬權重（<code>SyncTalk2D_MasterGao_1080p_120ep_119.pth</code>，47 MB）與普修版共用推論腳本（<code>SyncTalk2D_Universal_Inference_普修版.py</code>）已永久保存於 E 槽，隨時可納入製片廠管線。</li>
+        <li><span class="kv-label">fal.ai 雲端補測</span>Meta Muse Video 2（30 秒 720p R2V，request_id <code>01a2c7f3-7e10-7fe2-a6c1-fb14385f349f</code>），實付 <strong>US$2.40（約 NT$78）</strong>，按次計費無續扣。</li>
         </ul>
       </div>
     </section>
