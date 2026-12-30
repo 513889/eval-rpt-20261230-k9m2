@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>弘法講課與數位人對嘴模型實測評估報告（2026-12-30 終版）</title>
   <style>
@@ -343,16 +344,16 @@
       <h1>弘法講課與數位人對嘴模型實測評估報告</h1>
       <p class="subtitle">同條件真人原片實測｜統一換算 20 分鐘單集成本與耗時｜全模型製片廠定位與入庫建議（含 MiniMax-H3 六版完整平反實測）</p>
       <div class="meta-bar">
-        <span>報告日期：2026-12-30（終版）</span>
+        <span>報告日期：2026-12-31（含 Meta Muse Video 2 補測更新）</span>
         <span>測試對象：正國老師《法華經講義（一）》第 78 集（1080p / 25fps）</span>
-        <span>實測規模：14 套模型與版本（19 支實測影片、21 處播放器直接內嵌於本報告）</span>
+        <span>實測規模：15 套模型與版本（21 支實測影片、23 處播放器直接內嵌於本報告）</span>
       </div>
     </div>
   </header>
 
   <div class="play-tip" id="play-tip-banner">
     <div class="wrap">
-      <strong>播放小提醒：</strong>若使用資料夾分享包，請先將壓縮檔完整解壓後，以 Edge / Chrome 開啟 <code>index.html</code>；若使用「<strong>單檔免解壓版（.html）</strong>」，直接雙擊用瀏覽器開啟即可播放全部內嵌影片，不需外掛任何檔案。
+      <strong>線上高清互動版：</strong>支援手機（LINE 內建瀏覽器 / Safari / Chrome）與電腦直接點開串流播放全部 21 支實測影片，免下載、免解壓；點擊影片右下角可切換全螢幕比對細節。
     </div>
   </div>
 
@@ -375,24 +376,22 @@
       <h2>30 秒看完重點（白話摘要，後面附完整數據與實測影片）</h2>
       <ul class="tldr-list">
         <li><strong>先講最關鍵的觀察：兩種工具各有舞台，關鍵在「熟面孔需不需要本人訓練」</strong><br />
-          這陣子大家關注的 <strong>MiniMax-H3（包含三師爸的完整作法）</strong> 我們全部實跑過了，照正統參數跑起來確實很有水準，畫面自然、帶情緒也帶運鏡，<strong>拿來做 10～30 秒的短劇、活動預告或情境短片非常合適</strong>。不過實際套用到 <strong>20 分鐘弘法講課</strong>時，因為講課的老師學員們都很熟悉、看了很多年，這類「給一張照片就能演戲」的通用模型沒有學過老師本人的說話習慣，細看嘴型和神韻還是跟原人有些距離；<strong>有沒有經過老師本人原片的專屬訓練，其實是決定「像不像老師本人」最核心的第一步，過了這關再往下看畫質、時間與成本，分工就會非常清楚。</strong></li>
+          大家關注的 <strong>MiniMax-H3（含三師爸完整作法，共測 6 版）</strong> 與最新補測的 <strong>Meta Muse Video 2（30 秒雲端直出）</strong> 我們都拿高老師原片實跑完了。這類新一代大模型表現確實亮眼，畫面自然、表情生動，<strong>拿來做 10～30 秒的短劇、活動預告或商業廣告短片非常合適</strong>。不過實際套用到 <strong>20 分鐘弘法講課</strong>時，因為講課的老師學員們都很熟、看了很多年，這類「丟一張照片就能直接演戲」的通用模型沒有學過老師本人的說話習慣，細看嘴型和神韻還是跟原人有距離；<strong>有沒有經過老師本人原片的專屬訓練，其實是決定「像不像老師本人」最核心的第一步，過了這關再往下看原聲、畫質、時間與成本，分工就非常清楚。</strong></li>
         <li><strong>20 分鐘弘法講課主推：SyncTalk_2D（1080p 普修滿血版）</strong><br />
-          單看「對嘴自然度與像不像老師本人」，有做本人專屬訓練的 <strong>SyncTalk_2D</strong> 表現最穩：先拿老師 3 分鐘實拍原片練出專屬嘴模，生成時<strong>只替換嘴巴、不動原本畫面</strong>，嘴型牙齒就是老師本人，眼鏡、眼神、黑衣領和桌上《法華經講義》中文字 100% 維持原本 1080p 清晰度。比起我們之前花了不少回合反覆調整的 FeatherTalk，SyncTalk_2D 普修版一次標準訓練就能過關，流程更單純、成片也更俐落。</li>
-        <li><strong>再往下看畫質、時間與成本的實際落差：</strong><br />
-          ① <strong>MiniMax-H3（含三師爸正統版，共測 6 版）</strong>：整張畫面重畫的特性讓桌上《法華經講義》五個中文字會變糊（原倉手冊也有提醒畫面中文得靠後製）；另因單段建議 10 秒內，實測 L4 跑 10.1 秒純推論約 45.6 分鐘，換算一集 20 分鐘需拆約 120 段、L4 約 <strong>90 小時</strong>（RTX 5090 也約 <strong>20～30 小時</strong>）。費用方面，雲端 API（fal.ai 768P）單集約 <strong>NT$3,744</strong>（1080P 更高）；用 Colab Pro 會員扣點跑 L4（官方加購 100 點＝US$9.99 ≈ NT$325）單集純推論約扣 <strong>246 點</strong>（約 2.5 個月額度，按加購價折算約 <strong>NT$800／集</strong>）；自建本機跑順則需配到 <strong>RTX 5090 32GB ＋ 64GB 記憶體</strong>（整機十餘萬元）。<br />
-          ② <strong>SyncTalk_2D（普修版）</strong>：訓練和產片都能在自家電腦完成——現有 RTX 3060 可掛夜機訓練；若升級一張 <strong>RTX 5060 Ti 16GB</strong>（顯卡約一萬多台幣），約 4～5 小時就訓完一位老師（偶爾租雲端建檔一次也僅約 NT$20），之後<strong>每產一集 20 分鐘只要約 20～25 分鐘、邊際成本 NT$0</strong>。</li>
+          單看「對嘴自然度與像不像老師本人」，有做本人專屬訓練的 <strong>SyncTalk_2D</strong> 表現最穩：先拿老師 3 分鐘實拍原片練出專屬嘴模，生成時<strong>只替換嘴巴、不動原本畫面</strong>，100% 鎖死老師原聲講課，嘴型牙齒就是老師本人，眼鏡、眼神、黑衣領和桌上《法華經講義》中文字全都維持原本 1080p 清晰度。比起我們之前花了不少回合反覆調整的 FeatherTalk，SyncTalk_2D 普修版一次標準訓練就能過關，流程更單純、成片也更俐落。</li>
+        <li><strong>再往下看大模型長片的實際限制與成本落差：</strong><br />
+          ① <strong>Meta Muse Video 2（fal.ai 閉源雲端 720p，30 秒補測）</strong>：人眼實看成片畫面與穩定度相當不錯（2 分 8 秒即出片，30 秒實付 US$2.40 ≈ NT$78），但仍回到三個結構限制：<strong>無法個人微調訓練</strong>（閉源模型不開放單人訓練，就算企業客製也是天價，說話神韻仍不像本人）、<strong>無法直用原音</strong>（實測會把高老師原聲當音色參考「重新模擬合成」，與原音波形相關係數僅 0.04，無法一字不差鎖死原聲）、以及桌上《法華經講義》「講義」二字糊化變形。換算 20 分鐘拆 40 段需約 85 分鐘、<strong>約 NT$3,120／集（US$96，未含銜接與重跑）</strong>，長片成本驚人，但<strong>非常適合納入製片廠第二梯隊專拍 30 秒內短片</strong>。<br />
+          ② <strong>MiniMax-H3（含三師爸正統版，共測 6 版）</strong>：整張畫面重畫讓桌上《法華經講義》五個中文字會變糊（原倉手冊亦明寫畫面中文得靠後製）；單段建議 10 秒內，實測 L4 跑 10.1 秒純推論約 45.6 分鐘，換算 20 分鐘需拆約 120 段、L4 約 <strong>90 小時</strong>（RTX 5090 也約 <strong>20～30 小時</strong>）。費用換算單集：雲端 API（fal.ai 768P）約 <strong>NT$3,744</strong>（1080P 更高）；Colab Pro 會員扣點跑 L4（加購 100 點＝US$9.99 ≈ NT$325）單集純推論約扣 <strong>246 點</strong>（約 2.5 個月額度，折算約 <strong>NT$800／集</strong>）；自建本機跑順需配 <strong>RTX 5090 32GB ＋ 64GB 記憶體</strong>（整機十餘萬元）。<br />
+          ③ <strong>SyncTalk_2D（普修版）</strong>：訓練和產片都能在自家電腦完成——現有 RTX 3060 可掛夜機訓練；升級一張 <strong>RTX 5060 Ti 16GB</strong>（顯卡約一萬多台幣），約 4～5 小時就訓完一位老師（偶爾租雲端建檔一次也僅約 NT$20），之後<strong>每產一集 20 分鐘只要約 20～25 分鐘、邊際成本 NT$0</strong>。</li>
         <li><strong>一句話分工建議：</strong><br />
-          好工具都留著用、各司其職——<strong>20 分鐘弘法講課長片</strong>走經本人訓練、保真還原的 <strong>SyncTalk_2D</strong> 主線；<strong>MiniMax-H3</strong>（含自動加戲版與 <code>H3 Director</code> 時間軸外掛）與 <strong>InfiniteTalk</strong> 則收進製片廠的<strong>短劇、預告與情境短片</strong>工具庫，往後有新模型也能沿用這套原則快速歸位。</li>
+          好工具都留著用、各司其職——<strong>20 分鐘弘法講課長片</strong>走經本人訓練、100% 保留原聲與原畫質的 <strong>SyncTalk_2D</strong> 主線；<strong>Meta Muse Video 2</strong>（限 30 秒內商案／廣告直出）、<strong>MiniMax-H3</strong>（含自動加戲版與 <code>H3 Director</code> 時間軸外掛）與 <strong>InfiniteTalk</strong> 則收進製片廠第二梯隊，專攻短劇、預告與情境短片。</li>
       </ul>
       <div class="tldr-actions">
         <a class="tldr-btn" href="#card-synctalk2d">直接看主推：SyncTalk_2D 1080p 成片</a>
-        <a class="tldr-btn sec" href="#card-minimaxh3">直接看 MiniMax-H3 六版實測與書名對照圖</a>
+        <a class="tldr-btn sec" href="#card-musevideo2">直接看 Meta Muse Video 2 補測</a>
+        <a class="tldr-btn sec" href="#card-minimaxh3">直接看 MiniMax-H3 六版實測</a>
         <a class="tldr-btn sec" href="#sec-table">直接看 20 分鐘成本總表</a>
       </div>
-    </div>
-    </div>
-    </div>
-    </div>
     </div>
 
         <div class="quality-notice">
@@ -1014,48 +1013,47 @@
       </div>
 
       <!-- Meta Muse Video 2 補測 -->
-      <div class="model-card" data-cat="short">
+      <div class="model-card" id="card-musevideo2" data-cat="short">
         <div class="model-header">
           <div>
             <div class="model-title">13. Meta Muse Video 2（fal.ai 閉源雲端 R2V・30 秒同條件補測）</div>
-            <div class="model-sub">單圖鎖臉＋音色參考一體出片（720p 24fps）｜實測不支援外部原聲 WAV 逐幀對嘴，僅適 30 秒內商案短片</div>
+            <div class="model-sub">單圖鎖臉＋音色克隆一體出片（720p 24fps）｜成片畫質不錯，但無個人訓練、聲音為模擬重合成且長片費用驚人，僅限 30 秒內短片入庫</div>
           </div>
           <div class="badges">
-            <span class="badge b-warn">條件入庫（商案短片）</span>
-            <span class="badge b-no">不適弘法原聲長片</span>
+            <span class="badge b-no">弘法 20 分鐘：不採用</span>
+            <span class="badge b-warn">模型倉庫：第二梯隊（僅限 30 秒內短片）</span>
           </div>
         </div>
         <div class="card-body">
           <ul class="kv-list">
-            <li><span class="kv-label">實測規格與費用</span>呼叫 <code>meta/muse-video-2/reference-to-video</code>（@Image1 高老師棚拍靜圖 ＋ @Audio1 30 秒講課原聲 WAV），輸出 1280×720 / 24fps / 30.0 秒，實測總耗時 <strong>2 分 8 秒</strong>，實付 <strong>US$2.40（約 NT$78）</strong>（費率 US$0.08/秒）。</li>
-            <li><span class="kv-label">第一關：本人訓練與原聲對嘴</span>屬於免訓練的閉源通用模型。優點是 30 秒內臉部五官、無框眼鏡、自然眨眼與固定機位還原度相當高，全程零切鏡、零穿幫；但關鍵限制在於<strong>不支援嚴格的外部原聲 WAV 逐幀對嘴</strong>——即便傳入原聲並下達官方 <code>The audio directly copies @Audio1</code> 指令，實測輸出音軌與高老師原聲的音量包絡相關係數僅 <code>0.038</code>（最佳延遲亦僅 <code>0.208</code>），模型仍會把原聲當作音色參考自行重新合成語音與節奏，無法保證弘法講課一字不差。</li>
-            <li><span class="kv-label">1:1 放大驗圖</span>眼睛、無框眼鏡與臉型穩定自然，沒有鬥雞眼或怪牙；但 720p 整幀生成會壓損細部文字，桌上《法華經講義》中「法華經」外型大致可辨，「講義」二字已明顯糊化變形，下方英文小字與「第二十五輯」完全變成無法辨識的色塊。</li>
-            <li><span class="kv-label">第二關：20 分鐘換算</span>若硬拆 40 段跑 20 分鐘單集，耗時約 <strong>85 分鐘</strong>、費用高達 <strong>US$96.00（約 NT$3,120／集）</strong>，且原始影音須上傳國外雲端，與本機免費且 100% 保留 1080p 原字與原聲的 SyncTalk_2D 不在同一賽道。</li>
-            <li><span class="kv-label">製片廠定位</span><strong>弘法講課長片不採用</strong>；歸入第二梯隊，定位為錢錢製片廠的<strong>「30 秒以內商業形象短片／微劇情／廣告一體直出」</strong>主力工具（2 分鐘交片、一支約 NT$78，免訓練免搭環境）。</li>
+            <li><span class="kv-label">實測規格與費用</span>呼叫 <code>fal.ai meta/muse-video-2/reference-to-video</code>（@Image1 高老師棚拍靜圖 ＋ @Audio1 30 秒講課原聲 WAV），輸出 1280×720 / 24fps / 30.0 秒，實測耗時 <strong>2 分 8 秒</strong>，實付 <strong>US$2.40（約 NT$78）</strong>（單價 US$0.08/秒）。</li>
+            <li><span class="kv-label">人眼實看實聽評價</span>成片整體觀感其實不錯——30 秒固定機位沒有穿幫，臉型、無框眼鏡與眨眼都相當像本人，嘴型也自然流暢；但實際細看細聽仍回到最根本的兩大硬傷：</li>
+            <li><span class="kv-label">① 未經訓練、無法微調</span>因為沒有針對高老師本人重訓嘴模，嘴型屬於通用的中文口型，<strong>說話神韻細看仍與本人不同</strong>。且此模型為 Meta 閉源商業服務，<strong>不開放單人嘴型微調訓練</strong>（就算未來提供企業級客製訓練，費用也會是天價，無法套用到數十位師資）。</li>
+            <li><span class="kv-label">② 聲音是模擬重合成（不能用原音）</span>實測證實它<strong>無法鎖死外部錄好的高老師原聲逐幀對嘴</strong>——原聲 WAV 只被模型拿來當「音色克隆參考」，語音內容與語速節奏是由模型<strong>重新模擬合成</strong>的（實測輸出音軌與高老師原聲的音量起伏相關係數僅 <code>0.04</code>，等於對不上原音）。弘法講課必須 100% 保留法師原音、一字不差，這點構成決定性限制。</li>
+            <li><span class="kv-label">③ 桌上中文字仍糊化</span>1:1 放大檢驗可見，桌上《法華經講義》的「講義」二字已明顯糊化變形，下方小字與輯數整片變成無法辨識的亂碼色塊。</li>
+            <li><span class="kv-label">20 分鐘成本換算</span>硬拆成 40 段跑 20 分鐘單集，耗時約 <strong>85 分鐘</strong>、費用高達 <strong>US$96.00（約 NT$3,120／集）</strong>，而且這還沒計入跨段銜接與不滿意重跑的費用，長片成本驚人（且原始影音須上傳國外雲端）。</li>
+            <li><span class="kv-label">製片廠定位</span><strong>弘法長片不採用</strong>；但因其 30 秒單支成片效果好、2 分鐘就能直出（約 NT$78），<strong>正式納入製片廠第二梯隊模型庫，嚴格限定用於「30 秒以內的商業短片、廣告直出與微劇情」</strong>（絕不拿來硬扛長片）。</li>
           </ul>
-          <div class="media-grid">
+          <div class="media-stack">
             <div class="media-box">
               <video controls preload="metadata" playsinline webkit-playsinline poster="posters/13_muse_video_2_vs_yt.jpg" src="videos/13_muse_video_2_vs_yt.mp4"></video>
-              <div class="media-caption"><span class="q-hd">HD 1920×540 高清並排</span> 左：YT 真人黃金原片 ｜ 右：Meta Muse Video 2 720p 30 秒實測（保留模型實出音軌，可直接聽出語音已被重合成、未照原 WAV 逐幀對嘴）</div>
+              <div class="media-caption"><span class="q-hd">HD 1920×540 高清並排</span>左：YT 真人黃金原片 ｜ 右：Meta Muse Video 2 720p 30 秒實測（保留模型實出音軌，可直接聽出聲音是模擬重合成、非高老師原音）</div>
             </div>
             <div class="media-box">
               <video controls preload="metadata" playsinline webkit-playsinline poster="posters/13b_muse_video_2_solo.jpg" src="videos/13b_muse_video_2_solo.mp4"></video>
-              <div class="media-caption"><span class="q-hd">HD 720p 原解析</span> Meta Muse Video 2 30 秒獨片（1280×720 / 24fps，2 分 8 秒出片，US$2.40）</div>
+              <div class="media-caption"><span class="q-hd">HD 720p 原解析</span>Meta Muse Video 2 30 秒獨片（1280×720 / 24fps，2 分 8 秒出片，US$2.40 ≈ NT$78）</div>
             </div>
-          </div>
-          <div class="media-grid" style="margin-top:12px;">
-            <div class="media-box">
+            <div class="img-card">
               <img src="images/qc_muse_v2_eyes_mouth.png" alt="Muse Video 2 1:1 眼睛與嘴部驗圖" />
-              <div class="media-caption">1:1 臉部／眼鏡／嘴部四點放大驗圖（t=0.5s、5s、15s、28s）：五官與無框眼鏡穩定像本人、眨眼自然，嘴型為通用中文口型</div>
+              <div class="cap">1:1 臉部／眼鏡／嘴部四點放大驗圖（t=0.5s、5s、15s、28s）：五官與無框眼鏡像本人、眨眼自然，但嘴型為通用中文口型、說話神韻未經個人訓練仍異於本人</div>
             </div>
-            <div class="media-box">
+            <div class="img-card">
               <img src="images/qc_muse_v2_book_text.png" alt="Muse Video 2 1:1 法華經講義文字驗圖" />
-              <div class="media-caption">1:1 桌上《法華經講義》2 倍放大驗圖：「法華經」輪廓尚可辨，「講義」筆畫糊化變形，下方小字與輯數完全亂碼</div>
+              <div class="cap">1:1 桌上《法華經講義》2 倍放大驗圖：「講義」二字糊化變形，下方小字與「第二十五輯」整片變成亂碼</div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </div></section>
 
     <!-- 六、製片廠模型倉庫分級 -->
     <section id="sec-warehouse">
